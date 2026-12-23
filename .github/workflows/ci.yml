@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: audit-packs
+      - uses: actions/checkout@v4
+        with:
+          repository: KrasForge/audit-core
+          path: audit-core
+          # Only needed if audit-core becomes private.
+          token: ${{ secrets.AUDIT_CORE_TOKEN || github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ./audit-core -e './audit-packs[dev]'
+      - run: ruff check . && python scripts/lock.py --check && pytest -q
+        working-directory: audit-packs

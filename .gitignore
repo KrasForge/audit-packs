@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.venv/
+.env
+outputs/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.mypy_cache/
+.ruff_cache/
+audit-output/
+# built native kernel (opt-in: cd kernel && maturin build --release)
+*.so
+kernel/target/
+# ethpector writes its on-chain lookup cache into the working directory, so a
+# test run or an audit driven from the repo root leaves it here.
+ethpector-lookup-cache/
+
+# Workflow agent worktrees — transient, never committed.
+.claude/worktrees/
