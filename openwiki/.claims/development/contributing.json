@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c94660638456a07a51ff21dd6f6ef2b700504ebe226f92995d8864d8537c1357",
+  "claims": [
+    {
+      "id": "claim_ee515d3a0c5c467c9a5384353f2d4e00",
+      "statement": "CI runs ruff, the lock check and pytest on Python 3.11, 3.12 and 3.13 against a fresh checkout of audit-core.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L9-L30",
+          "version": "repo-lines-v1:sha256:3b3e65910d7c33d4f16f62c7e7c15c65c04d1bdfd4425be863e5225cbea7100b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMDA1Nzc3NzZjNjY4YjcwMWQ3MTY1YTk3MmNiYWJiNmVkZWQxMjhiYjg1ZmE3MGMzMjYwYjU4ZTBlOWIwNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkMzQ2ODdmYWNkYWMyMmRhMjY3YWY5Y2I5NjY0MThkNmY3ZmVjNjMwMWExZjQ2YmQ0ZWJiMGEzMTg5NDcyODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlYmUyODEzYjUzZjM3NGM0NmM5OGMyYmQxOWQ1MDg0NWFmZTUyYTdmZTE4ZjUxM2RkNjVhYTQxYzliZmU5ODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e214f98d1fe4decafae19a5cae3cd23",
+      "statement": "Any change to a file of a pack changes its digest, so the lock must be written again.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lock.py#L21-L28",
+          "version": "repo-lines-v1:sha256:7f87271bae6520aa5c8c065b776b4e67304f55f0345d759e78b6c98b1df1a525:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTFmMTE2ODI1YTVhZjM2NGEzZWY5MWFjN2NkY2M2NGZhOTgyNzRjYTg3NDM5NmM4NGIzZDgwZTg5MTZlMzkwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTM4OTMzNjdiZjA4MDg3MjIzYWYyNmRmYTRkYTA3ZjFkMTNlY2E1ZmNjNDA5YTBmNWViMWIyYjc5NDZmM2MwMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2YxMTUwNWIxNDYzMWY1MWQ5YjMzMDM3ODk1NjE0Njk1ODk5NTFkYTQ1M2YwNDE2MTRmMDIyNDkxY2QzN2MzNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGNhMGFjNTI5ZDMzM2M3YjZiMGUxYzQ3NDIzMGFkZTU1MjMwYWYyY2Y3NGNmZjE0ZjJmMWIyZTc2MjJmOWVlNSJ9"
+        },
+        {
+          "resource": "repo://scripts/lock.py#L44-L50",
+          "version": "repo-lines-v1:sha256:ceb6989983a3c21a52400cfa15bd7d1986b2656d5dac999cf4c4f97eea484a3c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWIzOTc5MzNhMjRhODAxZWU5MjMzMjdiZDY5YTAxMDQ5YzA3NzkxNTAyMWNmMmVjMzlkZGE0ZjgxYWE4MzdlNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWExNjgwOWMwNzVkYjMwOWUwOWJiYzlhYjdlZmVlNjllZmI1ZjQxOWJkNGQ4OTMwZDAzODA2NjAyZGQwMmZkNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjc3NDA4OTAwYWY0NmEyNDcxZDlhNTA3Njk1ZDAzMzA4NzQwZGRkYjkwZmY0OTI2MDhmNDE5MTRkMzBiMGRkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODgwZGE3YTE1Y2NmNmQwMjI2NWMxNTIwZjcxNTIzOWI5N2U4NzBiYTIzM2UzMmRjNTExY2JiNjVlOTMwNzYyNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_19cfa6c9a9f24c238f929a9b40567106",
+      "statement": "A detector registers when its module is imported, so it must be imported in the checks package.",
+      "evidence": [
+        {
+          "resource": "repo://active/solana/checks/__init__.py#L1-L38",
+          "version": "repo-lines-v1:sha256:9dcf2d7b561ff4fa1effeddcf5efe60f8723b285f8e20251967813fb75690832:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhOTg4NDUwYTBhMDkwYWNkYmUyNmZkMzA2MDg3ODFhYTI3ZWRjZjI2ZDQ3NDgyY2JkMjJkNDNlOWU2YTIyN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmNGRmZDUwODA5ZmMwN2FmODg0NjAzYTJkNDAwYjg5ZWNmYTJiYTM2YThiZTE0MDcxZjYxODY2YzcwOTRmZDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ef13bd6cb0d485197e3d407bcdf0792",
+      "statement": "The fixture test fails for a detector without a golden good and bad pair.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_solana_fixtures.py#L25-L27",
+          "version": "repo-lines-v1:sha256:df4f4d12ea0a38c028740eb191dc45ce1fc92fe6d425f876b98220fd81d84ab6:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGEyOGU1Nzg3MjU4ODlhZmM1OGQ1MGRhMDY4ODViMzFmZGQzYzRhYzE3NWU0OWYyMDIwYjY5NDZlNjBmNjU1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGM5N2U5NjhmMTM2NjBmOWI5MGVhMWQ2ZTdkZjkxMjExZTEyN2U5NjU5Mzg0YTkwOGUwMGZlMTA5Y2JjN2E0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTA5ZDllNzVkNzE1ZTcyNmUyZTI4Y2RkMGQ3MGI4ZTkyYmFkODczNTk2ZjlkYjMyOTkwZDdhODg1Y2JjMDgzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDRjMDU2ZDk5YzA1ODJjOWQ2MTE2ZGJjZDUyNTI1ZTIxZTlkNzliNDJiZmYwMjdmYzg2NzM1NDMxZjRmMmU2YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b4ba4a2fe1484d309f07e431f0a7840e",
+      "statement": "When a detector fires on a clean contract, either the contract lacks a protection or the detector is too aggressive.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_pack_precision.py#L11-L17",
+          "version": "repo-lines-v1:sha256:b07cfd4e170a17892ed96c389c185088bf942e5dffd6e9c7b2167643dc86bffc:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTVmNTg2MmQzYTZhYzYwZWNjYjgzZjVmNzQ3ZGM0Y2YyNWQ5ZjVmMDliYWM0YjljZTAxNDQyMmIxMWNkMTgwMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFkMTUzNzg3NjY4YTliY2JhYWNiMDExOGU1OTg0OWNkMmEyMTUyYTA2ZmMxZTY0NGQ2YjNjNDE1N2EwYzEwNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTBmNGIyYzljZDAyNDVlNzNjYzY3YzczYWM5ZjA0ODg2M2E2MjM0YjU2NWZhMWE4ZGY5OTk3NTJmMmEzZjcwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGIzNWYzYjhlMDNmMWFmMjk4MjNjMDRhMWRjNTQxZjVjZDQzYjY0ODc5OTJjZmNhNTZiNDE2ODJkNzU5Njk2OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f5beef75a7b948ff8073f9425a31ce0a",
+      "statement": "A new pack must appear in the tier folder, the registry, the entry points and audit-core's own list.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_skeleton_parity.py#L30-L37",
+          "version": "repo-lines-v1:sha256:eb7d741cf43b0593505b224dda39c1b0d9e7e3421e0ece098e3e2251cd07494d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ4OWE0ZTlkYWJkYTZiNGVlMWZhNDQ5ODg2ODg3ZDUyN2FhYWE3OGEyOTc1NGRhNWQzNmVmMzEwNjk4Y2UzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQwMzIyOTE2YTMxMDcwZDI3MTcyZDQzZWIwZGNiNGM2MGYxMzhmYjYxZGQ5NzVjNTVkMDQ0NTRkZjdlNjlkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGM5ODQ0ZTU4MzQyMDMyMTY0MzA0N2JhNWYzYjZmNDg4ZWNjMmE0NTFmMTEzMjU0MmRiYTY1MmMyMjY3NWIxYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTk4NDcyYTJiZDllMWM0ZjE4M2NiMGQ2ZmQ1NGU1OTliOWI5OTdiOWE3MGJkODEyNmJlNGFiYmZhYmZkODBhYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fc6c54c274374012b29f2e94dc688448",
+      "statement": "The end-to-end receipt test is skipped when cargo is not installed.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_receipts.py#L36-L37",
+          "version": "repo-lines-v1:sha256:0ba37ee42642b610bf7d2f479e5f38fd16c0566d36e25f2baf843e93cbf04c47:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODFjMzkyNDg3N2NmZDQ1ODA4MGJmODhlYWViM2IwNDdjODg2NDdkODk4ZTk5YTZiMDgwMDczYzM0ODU4MTEwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmI0ZTM4ZmM1NzJhNDc4NGI0ZTE1NDc1MGQwNzc5M2IxOTExYzk1Y2JhNzg2ZDdjNjJkNTljNDNkYzIyMTM4OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTUxNjkzZjJmNGExMzE1YWRhMDg5ZjFmMzUwZmJmYThhNDQ1OGZjYmFlNjQ3YjVhMWU3NjM5ZjA0OWMxZjI4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGE0YzU5YWI2NWY1YTNmZWFiMjI0NmUzNDUyNDczNTM5ZDc0NzQ3NDJkYTJiNmNkZmUxOGRmZGRkZTU3YTY1MCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T23:40:00.273Z"
+  }
+}

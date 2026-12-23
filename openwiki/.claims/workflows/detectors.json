@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ae530303e58c02bbfdccae274d37bb92020ffbb851974bdbbc00153bd799d2fe",
+  "claims": [
+    {
+      "id": "claim_db0c809a40a3460d903cfd88e0b5e0d5",
+      "statement": "Source scanners recover audit-relevant structures with regular expressions and brace matching, and detectors treat the result as hints.",
+      "evidence": [
+        {
+          "resource": "repo://active/solana/source.py#L1-L12",
+          "version": "repo-lines-v1:sha256:7d9cae74d8c846011f8f23a3bb98977b85535a086f0dd00bfd0de247ce56082b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExOWUzNzlmOTQwNjg1N2NiYzg1ZTZmZTk2ZjJmN2UzOTM0ZTVmNGJhOTkyOGUwOWJlOWYyNGRlMzBlOTgzMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1YjZlODcwNmI0MzA0N2YyYTZkYjY3ZjEzMjYzODU5NTYwNGU2N2YzNjk2Njg3NmNlMDE1OGYwMDUzZTZiZDEifQ"
+        },
+        {
+          "resource": "repo://cold/ton/source.py#L1-L24",
+          "version": "repo-lines-v1:sha256:7f5827497b622790259fb47d92c5a99e60c1f52c87b4e3c4614dbb01bed20f78:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmMmU4NGEyZDc5OTE0ZjExZTU2NzY1OWNjZTVlYWNmMTlhOTZmOTUwNGNlNjk3MGRjNGExYzc4NzkyN2M2ZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzODRiZmRiMmRmMzgwYjY1NTdjYzdhNzFkMTY4OTE0MTViY2NhYTg3Njk5NDA2ZTIzNmY3NTJjNjQxNTM4OWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1MTQ3MGQ1YjdjOTI5MzkyMjRhMTk2YTQzZDA1YWM2YWJiODc1YWUwY2M5MjVhNGRmMWY2Yzg4MzAzMzI0ODkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_63bed36089064d4e9b44e612e961b131",
+      "statement": "Detectors read a shared context with cached parse results, register by id, and a duplicate id from another detector raises an error.",
+      "evidence": [
+        {
+          "resource": "repo://active/solana/detectors.py#L36-L61",
+          "version": "repo-lines-v1:sha256:f108fe8008ab76a813f4e5c1873ed39ffc138fed899b4083b56fe4db2a68c49b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2ZmJhZTBiOTFkNDRmYzBkNDlmNWRlNjkxZGE2ZmM0MzFmMjYwMTM0YmY3MzFlMGUyMWY3NjQ4MDk0MzM0Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwOTAyYTM5N2NlYThhMmVkMzc2ZjgyNGMxZDZhOTVmMzhmOWY5ZDU0Y2EzM2NkNWZhNGYzMjI5MmI3NzA4NTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1OWRkZWFjMjYxY2Y5YTc5ZGE1ZGU0YWUzYWRhOGY2MTllMTIyOTg0ZGQwMGFjZjEzN2I0OGY2Zjg0MTA1MjIifQ"
+        },
+        {
+          "resource": "repo://active/solana/detectors.py#L76-L96",
+          "version": "repo-lines-v1:sha256:e2fd780358323232edb0a7a3fa7abfb6b25c2366141404acfe7a769571bfed6e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1YjBkNmZjZTVlZDEyOGViYzVjZGMzYmEwMTRlNTA0ZjlmN2NkNTEyOTNhZjJhYjMwNDU4Yzg4ZTNlZjllZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViYmYyNTA4MTJlZjU0YWE2MTU2MjI1MjY3ODg2Mzk2NTc4NTVlMTRhYmNhNmNhM2VlN2MxNTdjMDg4ODBmNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmNGQ2ZTQ0ZWM5Y2VkOGEzMGNhYTcwNmVkNWMyMDcxNWQ3Njk4NjM5NWI4MjhmMjA1ODcwNGM4ODZkNzQyODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a5c95e7909f14e5bb5f3c18e0ecb453d",
+      "statement": "A finding is a flat record with detector, category, severity, confidence, message and code location.",
+      "evidence": [
+        {
+          "resource": "repo://active/solana/findings.py#L14-L26",
+          "version": "repo-lines-v1:sha256:1155abcc0fef563e4bcc3458cb6e0a61a96b35ad2304275719ca4ebfa674c5b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OWExMzk3NWMyNTZlYzgzMjBlMjAxNjA4M2M5NmRmNjM3Y2EzZDM1YmViZGUyMzE0YmVlM2E0NzExYjU2Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MmUzMDZlZDA4OGRmMTI0YjhhYjI2YWU0MGVjODVlMGQ1NTAwZjJmNWZiNGVmMDI0MzFiY2IxNGIyYzlhZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxOTY4YzBjMWU0YzMxYzMwNWI2MjQ1NTg2Nzc1YjE2NjE4NWYxN2M4YzNlNjAzNDNmMjc1M2IxNWUzMjQ4ZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c0d74a6d3d7d4a3f878c149495d9005b",
+      "statement": "The missing-signer detector reports authority-like accounts that need not sign, and leaves out accounts with PDA seeds.",
+      "evidence": [
+        {
+          "resource": "repo://active/solana/checks/missing_signer.py#L25-L50",
+          "version": "repo-lines-v1:sha256:6108d67cf6eb9c575688e72ab727dd5a1449418e41cef7fdb076bbec6ea5a604:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4ZDgzYThhNWQ2MGUyNzYzNzE0ZmM0NDBmOTlmYzJmMTcwMzA3OGExYzhhZmRhZjAwOTVlOTFlMDViZDcxMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmYzU3ZGVhZTE2YWJiYTY4NzkyOGJjZjY1Mjc3NGVkMjQ5NzkwNWU2ZTdhYzQ0Yjg1ZWMzYzQ5OTY5YmZkZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5OTE2N2YzMWM1MTc2NjczZmI3NmI4MDMxZTAyYTFjNTRiOTA1YzI0MzNlNjQxZDVkNjY2MTA5NzY1M2E0YzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4NTMzNmM2ZTA3NWE0MTNjNDQxMGQyOTBkODJiNWExNTYxYzc0YTBhYTA5NDBlNzJlMDEyMDUzN2ViYzhlYWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c93e8ee163824a89b79d3406d7207ec6",
+      "statement": "The findings artefact lists the detectors that ran next to the findings and the severity counts.",
+      "evidence": [
+        {
+          "resource": "repo://active/solana/checks/__init__.py#L47-L60",
+          "version": "repo-lines-v1:sha256:c8584c61dd2baf676746f154558a87eeb0316f2ef27416661f3bf78a253bba03:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNmIyM2NjMmU3YzhhNzU1YTBmOTAxN2I4YjRjZWIwN2Q2ZDZhMzU3MWU5NzZhNDM1Njg4ZjBkYTY3MDdjMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0MjA5Y2ZkNzI5M2NjMmVjY2NkNTU0NGVkOWFlZWM5NTQ2ZWNkOThmM2EzYmE1NGRlM2QwYjkyZmFjODkyZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c2fb4decf65f4054af9122d8a2e37ed5",
+      "statement": "Arithmetic scanners blank out string literals and trailing comments, and a regression test guards this.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_pack_string_literal_fp.py#L1-L15",
+          "version": "repo-lines-v1:sha256:95f8b634029df1840f98769b97626ad5634f4928c440f2e90e7e249cc1fa1026:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwNmVmZWZkYmNjOTU5Y2I2MzlkMWEwOTRlODQ2ZjQzM2Q3MTRmOGJhNDYyOWIxNzQ5MGQxNjJjODAwMjA1MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1YjZlODcwNmI0MzA0N2YyYTZkYjY3ZjEzMjYzODU5NTYwNGU2N2YzNjk2Njg3NmNlMDE1OGYwMDUzZTZiZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d8aa3fecccf4459bbd43ab0a0b55b2c8",
+      "statement": "Every Solana detector must flag its bad fixture and stay quiet on its good one.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_solana_fixtures.py#L25-L42",
+          "version": "repo-lines-v1:sha256:7d1d789fa195481746c7c7dc91865c70a8ab6973b493a85455b87f663c8f8ad5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhMjhlNTc4NzI1ODg5YWZjNThkNTBkYTA2ODg1YjMxZmRkM2M0YWMxNzVlNDlmMjAyMGI2OTQ2ZTYwZjY1NTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzM2MwYWYzZGYyMWQyMGYyZGE0ZWJmNDJhODE0YTgzOGY4OGM2NDRiYTdkODA5Y2E5Njc0NDAyZTIwYWY0NDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwOWQ5ZTc1ZDcxNWU3MjZlMmUyOGNkZDBkNzBiOGU5MmJhZDg3MzU5NmY5ZGIzMjk5MGQ3YTg4NWNiYzA4MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzNWI2YjhlOTM5ZmU0YTFmYTMxY2E0N2UzMTIxZjg4NTMxNjlkMDIwYTFlM2Q5YjZkOTM5NDhjYWI0NTYyYjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_56ca168d185c4badbf5620bc0dd2826f",
+      "statement": "Eleven packs are tested for zero findings on clean contracts and for a finding once a guard is removed from such a contract.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_pack_corpus_recall.py#L1-L23",
+          "version": "repo-lines-v1:sha256:ef2ebb2e99eca0f655b85a684e32d5747ef3130f2764fd56bf9c558048c77364:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxOTcyZDU2MjdhM2FkNjQyY2ZmMDgwYmM3ZDFiN2E2N2ZiYzY1ZWVhMWUyOGJmOTFhZWZhNDhlYTE2NmMyNmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1YmQ4NTZjOTMxZWRkM2FiYzkzN2MzZmQwMzI2YjIwODNhYzdlZTdmZTdhOTk2Yjg0YTFjYzkyZTU0YzZjMDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0Yjc1YmJiZmY5MTZlN2UzZGVkNjExOWY2MTMxN2FmMjc2MmUxNzkzZmVkZTJiOGEzYzI4NGRlYzM0ZTU1YTIifQ"
+        },
+        {
+          "resource": "repo://tests/test_pack_precision.py#L11-L20",
+          "version": "repo-lines-v1:sha256:a4a03cb465578a5f0e2df67b6940f2d55499fa2ba9fa8acdb612307ad738072a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZjU4NjJkM2E2YWM2MGVjY2I4M2Y1Zjc0N2RjNGNmMjVkOWY1ZjA5YmFjNGI5Y2UwMTQ0MjJiMTFjZDE4MDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZTQ0ZTZlYzVlYjRkNjMzNTcxOTMzNGY3NGI4Y2M5ZDdmOTBhZTVkZDI5Y2E5OTgyYmZjNmY3YjJiOTExYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwZjRiMmM5Y2QwMjQ1ZTczY2M2N2M3M2FjOWYwNDg4NjNhNjIzNGI1NjVmYTFhOGRmOTk5NzUyZjJhM2Y3MDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhYWY3NjM3Y2I2ZTdlNWRiODVkNjM0Mjc0NjAxNGRmMDQxY2NkNTU4YTkyMGIyOWViNmFjNzE5ZDdiYWY1YzIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T23:40:00.273Z"
+  }
+}

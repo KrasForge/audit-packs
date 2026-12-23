@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9daecb66dfe340d23b421eab692ac260b81f36e64da5951553a59baf5cb07124",
+  "claims": [
+    {
+      "id": "claim_a29e4ba247014440b299c4a1420e6e58",
+      "statement": "Packs import as audit_packs.<pack> from either tier, because the package extends its search path in a checkout and the wheel flattens both tiers.",
+      "evidence": [
+        {
+          "resource": "repo://audit_packs/__init__.py#L1-L19",
+          "version": "repo-lines-v1:sha256:cb654e51bc3a38dd32ccd258ca5cccb1d7da4693effed8ac498605b991088119:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2ZjU2YWJlMWM3YTkyNzI3OGJkYjRjOGU1YWM3MDI0ZTQ2ZDkzZjNhMDAzNzJlOWUzOThiZDliNGM0MmRmYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MzQyYTgwN2M3NGNiMjNlMGQwNmE1OGFjM2U5NWQ1NDY4ZTZkZmYwMDU0ZWZkN2U0NWE2ZjE1MjM1MjlhMDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://pyproject.toml#L32-L38",
+          "version": "repo-lines-v1:sha256:3ced9fb1011e6922d03ad603f076211ae3ef5b23fc1b60cfea1b4b8512dc5fe3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDNjMGU3MjM4ZjBiMThjYmU2YTQ2NjY0MWZkY2Q1OTQ4NTI0NDhkZGY3ZmY4OGQwYTlmNDk1MGVhZGVjMzkzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhjMjlmOGU1N2RmYWUyZTAzYWVmZGVhMTFjN2Q4NjU4ZGIxNjk3OGFlODQ2NjMzYzBhMzU2OTEyMjEzNTM2MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWZlMWJlYmQzYmQ3NjVlZWMyOWNhYjFkZWQ1YmZjNWRiODk0MDIwMzBjYmE5M2NkZGM4ZThiMTA3MTI3N2QzYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDMzYTg2ZTkzNTdjYjlhZDFkODA1YjYwZGVlNjY1Yzg1YzE3MjU4NmM4NDQzYzU1NjUwYmY5ZGEyNThhN2MyZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c7aad1314b424ba8a8185ef8ffbcc112",
+      "statement": "Each pack is announced through an audit_core.packs entry point whose value is a PackDescriptor with name, module, output folder, tier, contract version and runners.",
+      "evidence": [
+        {
+          "resource": "repo://audit_packs/registry.py#L44-L47",
+          "version": "repo-lines-v1:sha256:c3a155666d3da7e434821b977d77b281b159bc812bd1143d1afd1c7162605939:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWJlZmYyMDMxMmZmMDFmZmNlNmVhYzEyODAwZWYyODVkNTZlNTYyYWVmNzhmYjFmZDY2YmRhMTM0YmZkY2E4NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWJjMzEzYjRmZDMzMjY5OWRkODVlM2M4MjcxNWE5ZjhkZjM1YTJjZmQwNjExNTVlYTdkYzNiNmYwZDE0NjYyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGNjNGE3ZDFjYzc5NmFiYTNlNDY3MjMzMjdmNTE3ZTlmODExOTgyZDI1MGYwNzAyOTg2ZTRiNTc2NGFkOTU4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzBjMDdkNWMxMjJiYjYyN2NkZGMzODQyMzkzZDAwOTk0NDJjMDRmMmNkMzI0NDI0YjEwNDgzM2JlYjcwODc3MCJ9"
+        },
+        {
+          "resource": "repo://pyproject.toml#L18-L31",
+          "version": "repo-lines-v1:sha256:1df7510c489198bdf94017821e28a5d52f06bdf0978ec5e43113946de02a1ea6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2YjE5NWNiMzNjMTU2OTQzNmI2MWQwMmM0NDc4YTRkYjkzOWQzMmNhMWM5MDExYWY3ODg1NTQ5N2E3ZTQxZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwMmYxN2E0YjMyNTA0ODdhOTUzMWI0MzRkOGVhODlmMjQyOWFiZmFiMzJiYmI2YmVhOTNkMTMyNTBiODJmYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3ZmVkY2I4ZmU5MjFiNmI5ZDkzN2U5NzhkY2UwMGJiM2JjYTYzNzc1MWQwMTBjZGQ0ZmU3ODg0ZDAwODY3YWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e5728861625c47aa8fbf5ea61d4186d9",
+      "statement": "A test requires the same modules and packages in every pack, and agreement between the folders, the registry, the entry points and audit-core's list.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_skeleton_parity.py#L24-L37",
+          "version": "repo-lines-v1:sha256:f9a9c7955e9cf066e661eadacef7d46ab1b9cb33ce832ae914a6a1afe7b9211b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxODFlYzMzNTk1NmVjYTJjMWYyMTlhYzI3MzNiYTQwNWZmNTJkMGI1MDI1OThhMTVmMTI1NWFmMGRjZmEwZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkMDMyMjkxNmEzMTA3MGQyNzE3MmQ0M2ViMGRjYjRjNjBmMTM4ZmI2MWRkOTc1YzU1ZDA0NDU0ZGY3ZTY5ZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2NjdkYzBmMDdjYTlmMDQzYzQwM2RjZTE0M2Q2MWRjMTVlNTNhNTA0MzE1ZGJiN2E1YzRiNWM1ZDhjNzI0MDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5ODQ3MmEyYmQ5ZTFjNGYxODNjYjBkNmZkNTRlNTk5YjliOTk3YjlhNzBiZDgxMjZiZTRhYmJmYWJmZDgwYWIifQ"
+        },
+        {
+          "resource": "repo://tests/test_skeleton_parity.py#L49-L59",
+          "version": "repo-lines-v1:sha256:3bcc9242d420f29452dc9f9e03f82d6c5dc45d0a6ada18c7289979a3e8c0ef50:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3ZmNjOGY2ZjFmYTQ4YzdjZTI0OGJkZWYxODNhNjUyOWZkNzUwYjRlOTIyYjU3OGU5MDVmMzVkNTMzY2ZhYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlMDk4ZGExMTYzYzdmOTVkYTU0OWRhNWQ2ZjJjMGY4ZjBkZGI3MWQ4NjQ5MDhkNzFjNGJjMzAxYzAzMjdkODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlNmVjNzA1NjJlZWRkYTYyNTBiYWExZTY5ZTRjYmM1MGFlYjM1NDBhMzU4ZWY3Y2EwMmZlYTBkODk3YjYyYzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlNzNjMjlhOTYxOWZiMGY3Y2VhZTdmZTcwOGMxYWZjMjRlZjZiOTI0M2EzM2IzZDI5MTJiODlhM2QxMTQxZWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_34a82b652a4c405cbde64ece380c701f",
+      "statement": "The lock records the bridge contract and a SHA-256 digest over all files of each pack, and the check mode fails when it is stale.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lock.py#L21-L41",
+          "version": "repo-lines-v1:sha256:6f79cc11dd3d036db3ee49191c98173f48b8ea2d6d956e905848ceb174dd349a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxZjExNjgyNWE1YWYzNjRhM2VmOTFhYzdjZGNjNjRmYTk4Mjc0Y2E4NzQzOTZjODRiM2Q4MGU4OTE2ZTM5MDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkNzBiYjg4NWNiOTJiMWQxMGJlYTVmYTExNWU1ZWYxNzgxZmQ5Y2ZjOWY3NjE4M2ZlM2FhMTg0ZTllMmIxMmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmMTE1MDViMTQ2MzFmNTFkOWIzMzAzNzg5NTYxNDY5NTg5OTUxZGE0NTNmMDQxNjE0ZjAyMjQ5MWNkMzdjMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0OGQ3NDgzZDA2MGYxNzIyZTI0NTM2ODg4MzM0MjU2YjU0OTBlOGJiZTg2OTgyMDY3NmNhOWVhZjM1MDljYzkifQ"
+        },
+        {
+          "resource": "repo://scripts/lock.py#L44-L52",
+          "version": "repo-lines-v1:sha256:315c936bfa9f686710f4644bfbcd6c7a8476b230ba24f53608b83303c63a6d14:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWIzOTc5MzNhMjRhODAxZWU5MjMzMjdiZDY5YTAxMDQ5YzA3NzkxNTAyMWNmMmVjMzlkZGE0ZjgxYWE4MzdlNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTYyMzNiM2ZmZWEzMmEyM2RmNTMwNjUzNDM0OGYyZGVlNzc2YTVhNmY3NGZiNTMzMTc1ZGRjNTM5YThmZTQ2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjc3NDA4OTAwYWY0NmEyNDcxZDlhNTA3Njk1ZDAzMzA4NzQwZGRkYjkwZmY0OTI2MDhmNDE5MTRkMzBiMGRkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Q0MTM0MGNjMjM5YTE1OWNlOWI2MDIyZTlmNjMyMjgzMmUyZWFkNzZjYWU5ZTQ3NTRkMjEwZWI4ZmI2ZDVlOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d809579fddfc48389d01183497725e39",
+      "statement": "audit-core refuses a pack built for another bridge contract version.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L25-L35",
+          "version": "repo-lines-v1:sha256:f113fc7267863f2c822e02d7024f21c662d9e8b6f3c5b018b4ada15d260e26ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNDNmYjg5ZGQ3MTM5MTcwNmJiNjU1MzM3MTM5YWU2NmFjMTBmYWNjNDI2MmJjZDI0OGMyMjljZjBlMjVkMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwMzA4ZGJkNTdjZGZhMmZlNWQ3NjM5MDQ4YjgwYTM4OWYxMzYyY2YyMTg0ODRjZjQyOGM1MDRkNmRiMzU3MDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5NTFiYjk2ODg3ZDRhMDdkMWYwZGM1NDM5YWYzMzk0OTNjNTYwZDdiNmMzNWJlOGVmMjExYTZmM2JiOWNjOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3MTQxM2Q0M2E5NDk3MmMwZjViNmU0ZTI4M2EyNWI0NGVlOGYwZmRjZDk3NDlkYzEwZTRlOTI2YjAzZjg3OWUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T23:40:00.273Z"
+  }
+}

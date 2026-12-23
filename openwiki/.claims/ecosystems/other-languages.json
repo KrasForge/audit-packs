@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:91d88b3abef1d609570d676062a1a04de73b105b7b14a09444e9a0992803d910",
+  "claims": [
+    {
+      "id": "claim_3f8300bcfac94baa96aaf135543cda03",
+      "statement": "The Cairo scanner classifies functions as external, view, l1_handler, constructor or internal, for contracts whose values are felt252 field elements.",
+      "evidence": [
+        {
+          "resource": "repo://active/cairo/__init__.py#L1-L8",
+          "version": "repo-lines-v1:sha256:052d8c8dc1bb891285b96730131e60db5502cdd00d6fec282fa7bbe4750b48aa:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2U0NjkzMDgxMGE0YWQ0ZjQ2MDA2MzhiYjFhMTlmNWU3YWU3YTg0ZTlkYzg4NjliMmNmMWUxZDhjYTI0ODhiOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMwM2VjZGQ0YTRkMTBmMTljNzNmZDQyZmQxMjQzN2ZkMzM1NGE4MjY4MTYwNWRhNTI1NWE5N2EzOTA2OGRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://active/cairo/source.py#L1-L8",
+          "version": "repo-lines-v1:sha256:29ec7ad081c599873e9177be170a32922bc166ada0cb3f669e6d3baf4986f8d3:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWUyZmQ0ZDNiNGVlOTA3NTY2ZDkzNTBjMTEzMTY0NTcwZjFjODdhZGQ5YjhkMzQ1MzAzYTI5NTZjYjk3ZDZjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMwM2VjZGQ0YTRkMTBmMTljNzNmZDQyZmQxMjQzN2ZkMzM1NGE4MjY4MTYwNWRhNTI1NWE5N2EzOTA2OGRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTViNmU4NzA2YjQzMDQ3ZjJhNmRiNjdmMTMyNjM4NTk1NjA0ZTY3ZjM2OTY2ODc2Y2UwMTU4ZjAwNTNlNmJkMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_af18a8ac5fd748c08bae9f041834abe1",
+      "statement": "The Move pack reads visibility and struct abilities, and recognises Sui or Aptos from markers in the source.",
+      "evidence": [
+        {
+          "resource": "repo://active/move/source.py#L1-L10",
+          "version": "repo-lines-v1:sha256:c677ec58ae2a0185b97e5deaf58cc71da215e809815dacad8019d9a4bfd853cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxZGI3NDIyZmJmODVhOGZmZjA2ODc4YzMxOGE1NzRkOTc5OTI0OTUyZWVhMWE2YjM4YWZjZjkzM2RiZTdkMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1YjZlODcwNmI0MzA0N2YyYTZkYjY3ZjEzMjYzODU5NTYwNGU2N2YzNjk2Njg3NmNlMDE1OGYwMDUzZTZiZDEifQ"
+        },
+        {
+          "resource": "repo://active/move/source.py#L220-L227",
+          "version": "repo-lines-v1:sha256:0790c48a7e4b3b3062a945ff9fd35cd8ac710ea4434ade7e9d4cb9ac9cee3e91:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzczZjY3ZThkMDIyNWZhMzVkZGM0ZmI3Zjc2MTliN2FiNTgzMDlmYzJhY2I5NWY1ZjlkOTE1NzBmM2Q2NDFkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDM5ZjljYTk1YjAxMjNiOWEyY2M3MzJlZTA2MjMzZjczZDg3N2M2MjA5MWQwNzI2ODlmOTZlNjJkNjdjNGFhZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzI0ZGIwOWI1NzY2ODcyNGZkOTAzNjU5MTlkZDI1MWM2NWYzNzBkODFmMTIwZmZhNDE0M2Y2YmM3MDVhNjg4MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmQ5MjdjODFjYWNjYjkyMGVmYmRhMWExMmI1NGMyODkyMzU2YWU2YTAzYTEwMzk1MGIxMDBlNmQ1NzY2MGMzNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e768e9f6b9b47cabc93efba957ecff7",
+      "statement": "Circom shares no vulnerability class with the chain packs and has five checks about soundness.",
+      "evidence": [
+        {
+          "resource": "repo://active/circom/checks/__init__.py#L27-L34",
+          "version": "repo-lines-v1:sha256:d707d0c3e92e5875f14177141183e621d5be1c44f09664c8956826b0c82042ea:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWY4MzMxNDk4YjhiYTYwNWFiYmIyN2ZlMjFjNjE1ZDkwNjlmZWRjNTk4YWY1OWQ2N2I1M2Q3M2JlMjAwNGZjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTViNmU4NzA2YjQzMDQ3ZjJhNmRiNjdmMTMyNjM4NTk1NjA0ZTY3ZjM2OTY2ODc2Y2UwMTU4ZjAwNTNlNmJkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTUwNmYxNGE0MjY2ZDBmOTRlNmZhNWUwMWU2NzE3MjVmNjU0NTA1MDUzNTlkYmY2OTcxNDE3NGY1NTIzNTA1MiJ9"
+        },
+        {
+          "resource": "repo://active/circom/taxonomy.py#L1-L14",
+          "version": "repo-lines-v1:sha256:ec5f22d75e8b6b37b912583bdc369e45ed008ccf4f6fba2463b7390e3c365c7b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmODk4Y2JmYmVjZTA1MjYwMjRlMDBlYjhmZTJkZGUxMmY0Nzk4NDc1ZjE1MjIzNDczYzNkNjI1ZjU1MWE2OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1YjZlODcwNmI0MzA0N2YyYTZkYjY3ZjEzMjYzODU5NTYwNGU2N2YzNjk2Njg3NmNlMDE1OGYwMDUzZTZiZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_10bdb2c6cd05498dba8949aaa92a9161",
+      "statement": "Results of circomspect replace three of the Circom checks only when it ran successfully and without a coverage limitation.",
+      "evidence": [
+        {
+          "resource": "repo://active/circom/checks/__init__.py#L38-L54",
+          "version": "repo-lines-v1:sha256:0a30dcb9b8ecd412d7055a55a2d8b3c6c039c51ba3f620da371e232e6b777fb0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZGNhYjQwY2RmZWFiNzRjODNmNWI4OWIyYzUyOWY4YmM1MjQwMjVkZDBmZDQyYjU5YjNkN2VkZGQxYzkxYjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3NzI3YzQzOWY3N2QwZGRiYmI4YWVhZTY3YWJkNjc4Y2M2NDIzYTAxMzY5MGI2Yzc5Nzc3ZWYyMmEyZDE1ZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1MDZmMTRhNDI2NmQwZjk0ZTZmYTVlMDFlNjcxNzI1ZjY1NDUwNTA1MzU5ZGJmNjk3MTQxNzRmNTUyMzUwNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzMTAxMjYwZmU2MGVjZWJkY2VhYWE1ZTZjMDdjZDFlM2Y5NjE4OWU5ZTRkMzcyYzQxNDA3ZjU5M2M2N2Q4NmMifQ"
+        },
+        {
+          "resource": "repo://active/circom/checks/__init__.py#L71-L75",
+          "version": "repo-lines-v1:sha256:905fbcf36ce7b7557c4a3f9550fef6334d8b7df5bb8ef330e5ae202e3a382258:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjM5YjA1OWFlODkwZDVkZTJjODE0ZDVhMmU5MGJjNmU5MGM4ZDUwOTQxYjU1NzllMzU5NjA2NTJhMDBiNmFkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQ2ODQ3ZWIyMDhmNDVmOGI2NTQxODA1ZDM5NDQxNmU5NmEyNjI5MjVmNjMxMDE2MjdkOTcxNzhkYzYwMGJkMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTcwN2E4MzQ5Y2U4YThhZTI5MjU2MTljNDk3ODlmYjEzYzUxNWZlZTM4ODU1YzRkYzE3OWMxNzc4MWVmMGM1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODI1NjU4NjVjMDk2MWI3MzAzNjdiM2ZkODAyOTUxMDVlYTZkMGJhZDBjMzEzN2FiYTUxYjM4MjBkZDA5YWE2OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_64f7c20a3bf24670bd81d644ab956123",
+      "statement": "The TON scanner reads FunC and Tact, including their message handlers.",
+      "evidence": [
+        {
+          "resource": "repo://cold/ton/source.py#L1-L24",
+          "version": "repo-lines-v1:sha256:7f5827497b622790259fb47d92c5a99e60c1f52c87b4e3c4614dbb01bed20f78:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmMmU4NGEyZDc5OTE0ZjExZTU2NzY1OWNjZTVlYWNmMTlhOTZmOTUwNGNlNjk3MGRjNGExYzc4NzkyN2M2ZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzODRiZmRiMmRmMzgwYjY1NTdjYzdhNzFkMTY4OTE0MTViY2NhYTg3Njk5NDA2ZTIzNmY3NTJjNjQxNTM4OWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1MTQ3MGQ1YjdjOTI5MzkyMjRhMTk2YTQzZDA1YWM2YWJiODc1YWUwY2M5MjVhNGRmMWY2Yzg4MzAzMzI0ODkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f9e9ed01177146ae8392408f3e746328",
+      "statement": "The Sway scanner distinguishes contract, predicate, script and library programs and reads ABI, storage and method attributes.",
+      "evidence": [
+        {
+          "resource": "repo://cold/sway/source.py#L1-L15",
+          "version": "repo-lines-v1:sha256:c4e66fbf52c664aed92f43face3ed000996e861201b73ac3b765d721992532d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4ZDliNzFjNzI1ZTZmMDc5OGFhMzZhNzVmOWRmNGI3ZjEzYjU3MmZkODQ2YmVkYWQ1ZjA5NmNlNzU1MjNmNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2ZWJjYTdkNzI3ODMzOWY1OTBhYjljNzQwYzY0N2FlODViZjg0ODM5M2YyMTU2NjMxNzkyNmNmMTFmYWUxYjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9eb4342508d74668a894035e0f9b6d80",
+      "statement": "The Cardano pack reads Aiken validators, where every fact comes from the transaction, and does not use the Rust-family base.",
+      "evidence": [
+        {
+          "resource": "repo://cold/cardano/__init__.py#L12-L24",
+          "version": "repo-lines-v1:sha256:26a4dd343fbcde8fff2289dc5e6c6451a15de7ce55914443876a32e568661c87:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmYjI4ODM1MTg3OWVkYjdkZWM2ZmY5OWJjZWJiMDU2YmQwMjE3MGZlZjBmYTI3YzZlNjM5MDZkZWVlY2U5M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4NDcwOTVmOTdiNzQzZGIyMTY5MWMzZGYxMGZiMDg2ZjdlMzJlMWEzYWFkYTNjMDk5ODVjYzUxODBhMTFlNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzMjAyNmE2ODVkODc0ZjhlZmIxZDczMDY3OGQ5YWUzMzNkMDRlMDQ0MDIxY2ZkYjIyZTVkMGZkNGEwNzg2MzYifQ"
+        },
+        {
+          "resource": "repo://cold/cardano/source.py#L1-L22",
+          "version": "repo-lines-v1:sha256:26bb8131c066ba75556808d05bc806ff79be3e39e13af06f4989fac6222701be:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3ZTZlMDQ1NDAxYTIzM2EzNTAxZGNjZDVjNjFjOTY4YjM0Mzc5NDFhNzE3YTMyMWQ0MTU3MGRiNmZiMGVlYTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzODRiZmRiMmRmMzgwYjY1NTdjYzdhNzFkMTY4OTE0MTViY2NhYTg3Njk5NDA2ZTIzNmY3NTJjNjQxNTM4OWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1MTQ3MGQ1YjdjOTI5MzkyMjRhMTk2YTQzZDA1YWM2YWJiODc1YWUwY2M5MjVhNGRmMWY2Yzg4MzAzMzI0ODkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T23:40:00.273Z"
+  }
+}
