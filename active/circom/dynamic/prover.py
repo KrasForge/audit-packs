@@ -1,8 +1,8 @@
 """Phase 5 for the Circom pack — the proving round-trip.
 
 The dynamic check available to a circuit is that its own toolchain agrees with
-itself: compile the circuit, and verify the ceremony transcript the project
-ships. Both need `circom` / `snarkjs` and the project's own artefacts, so both
+itself: compile the circuit, ask Logos (Z3) whether the constraints leave the
+prover a choice of output, and verify the ceremony transcript the project ships. Both need `circom` / `snarkjs` and the project's own artefacts, so both
 degrade with a `skippedReason` rather than a verdict when either is absent —
 the rule Phase 1.9 learned the hard way, where an infrastructure failure
 reported as `ceremonyVerified: false` announced one of the most severe ZK
@@ -14,8 +14,10 @@ from __future__ import annotations
 from pathlib import Path
 
 from audit_core.runner import result_skip_reason, run, tool_skip_reason
+from audit_packs.circom.dynamic import witness
 
 _TIMEOUT = 600
+_WITNESS_TIMEOUT = 60
 
 
 def _step(name: str, ran: bool, ok: bool, reason: str = "", detail: str = "") -> dict:
@@ -50,7 +52,7 @@ def run_prove(
         import tempfile
 
         with tempfile.TemporaryDirectory(prefix="audit-core-circom-prove-") as td:
-            proc = run(["circom", str(circuits[0]), "--r1cs", "-o", td],
+            proc = run(["circom", str(circuits[0]), "--r1cs", "--sym", "-o", td],
                        circuit_dir, timeout=timeout)
             unfinished = result_skip_reason(proc)
             if unfinished:
@@ -59,6 +61,14 @@ def run_prove(
                 steps.append(_step(
                     "compile", True, proc.returncode == 0, "",
                     (proc.stderr or proc.stdout or "").strip()))
+                if proc.returncode == 0:
+                    # Only a circuit that compiles has constraints to ask about.
+                    stem = Path(td) / circuits[0].stem
+                    answer = witness.check(stem.with_suffix(".r1cs"), stem.with_suffix(".sym"),
+                                           timeout=min(timeout, _WITNESS_TIMEOUT))
+                    unknown = answer.unique is None
+                    steps.append(_step("witness-uniqueness", not unknown, answer.unique is True,
+                                       answer.detail if unknown else "", "" if unknown else answer.detail))
 
     # ── ceremony verify ──────────────────────────────────────────────────
     reason = tool_skip_reason(

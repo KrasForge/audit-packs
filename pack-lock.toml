@@ -7,7 +7,7 @@ sha256 = "489a46f1f6a464f3e6739dc862616c02ceeed275b58af1128b377772e3d1024d"
 
 [packs.circom]
 tier = "active"
-sha256 = "f94ec8edc6b76bdde9b8df9cc60c8229148b5fb5a82c87a555de7eff18ef3df8"
+sha256 = "a1ca487fecefe232faee83413325e7966e56b5524f1d299fc7990b97b7b515ac"
 
 [packs.cosmwasm]
 tier = "active"
