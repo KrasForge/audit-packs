@@ -4,7 +4,7 @@ Solana, CosmWasm, and ink! all compile Rust to Wasm or SBF, so they share real
 infrastructure: cargo build orchestration, cargo-audit (RustSec) advisories,
 integer-overflow / ``checked_*`` analysis, and crate-dependency fingerprinting.
 Factoring it here keeps those three packs from duplicating the same helpers, per
-the "Rust sub-family" note in docs/ecosystem-packs.md.
+the Rust family page of the wiki (openwiki/ecosystems/rust-family.md).
 
 Nothing here imports a specific pack; the packs import these helpers.
 """

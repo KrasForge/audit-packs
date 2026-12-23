@@ -35,3 +35,7 @@ audit-core refuses a pack built for another contract version.
 Every pack has the same skeleton, enforced by `tests/test_skeleton_parity.py`.
 Describe it in `audit_packs/registry.py`, add its entry point to
 `pyproject.toml`, then run `python scripts/lock.py`.
+
+## Documentation
+
+The wiki starts at [openwiki/quickstart.md](openwiki/quickstart.md).
