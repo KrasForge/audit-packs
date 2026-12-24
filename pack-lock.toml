@@ -19,7 +19,7 @@ sha256 = "f389cff262b98c5e09eaf94124c86e88a1a2fc39481ab0aa970ce0937b2046d4"
 
 [packs.rust_wasm]
 tier = "active"
-sha256 = "995d3fd8aa12fc30648270c5f688d904c61b50077ba826c8e1ef012358c334d6"
+sha256 = "5cf69de77c4324840b50debd2a2414682ffd8133d53d3a1f1a50cfffcf8a474d"
 
 [packs.solana]
 tier = "active"

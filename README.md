@@ -38,4 +38,4 @@ Describe it in `audit_packs/registry.py`, add its entry point to
 
 ## Documentation
 
-The wiki starts at [openwiki/quickstart.md](openwiki/quickstart.md).
+The wiki starts at [docs/quickstart.md](docs/quickstart.md).
