@@ -5,7 +5,7 @@ description: What the Solana, CosmWasm, Soroban, Stylus and ink! packs share thr
 tags: [rust, wasm, solana, cosmwasm, soroban, stylus, ink]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-23T23:40:00.273Z
+    at: 2026-12-24T00:06:40.682Z
 sources:
   - id: openwiki-source-1845336d720c09ce2f0e0770
     resource: repo://active/cosmwasm/source.py

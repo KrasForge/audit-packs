@@ -5,7 +5,7 @@ description: How to set up a checkout, run the checks that CI runs, add a detect
 tags: [contributing, testing, ci, detectors, packs]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-23T23:40:00.273Z
+    at: 2026-12-24T00:06:40.682Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml

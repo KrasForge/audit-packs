@@ -5,7 +5,7 @@ description: How packs read source code without a compiler, how detectors are re
 tags: [detectors, static-analysis, precision, recall, taxonomy]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-23T23:40:00.273Z
+    at: 2026-12-24T00:06:40.682Z
 sources:
   - id: openwiki-source-0e460405494a4e99506f0db0
     resource: repo://active/solana/checks/__init__.py
