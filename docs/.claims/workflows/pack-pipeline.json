@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9143c2df55d3980a16bb96f5c2460e4016d67b615d477343d0083a9b00ddd3e5",
+  "claims": [
+    {
+      "id": "claim_1b24f49f50c14a4b8c5e4af621593296",
+      "statement": "A run goes from fingerprint through threat model, detectors, exploit scaffolds and Kani harnesses to the bridge, and a failing step is recorded while the run continues.",
+      "evidence": [
+        {
+          "resource": "repo://active/solana/cli.py#L259-L373",
+          "version": "repo-lines-v1:sha256:a63008e1ce9d85769af609843726d4ff12bbc6334f7b78479a8294d32bb2cfa6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0YjQ4NzRmNzI1MmVmODc5NzJkOWJiOGNkZGExMjMzZWMwMzI5ODk3ODMxY2Y0MDAxNGM3MTYwMmMyNWVjMGFlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlMzJhMTI3Njk3YTA4ZTYzMzVkZGY2NjlkNDgyNTRhNmEyMGQ3YjZiMTlhMDU2NWYzODE1N2QxZDM2OWEwZjA5IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwYjc2ZDVmYjRjMmZiYTExZDg1Mjk0YmY0OGU5YzFmN2Q3NWI1MDVhYTUwYjJjNmUzODg2ODhiY2EwNTRlNjM2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI4ZmZlMzU0NmYxNWM5MDg5NzUyOGI5ODI0YjQwOTliNDNhNGE5ZmJjMmRlYjRlNTU5ZWY3OTE4NmI1OTBmMjlkIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_084371bdfca949a5beb47f89636d7a65",
+      "statement": "The Solana run ends with a summary that lists the errors of the individual steps.",
+      "evidence": [
+        {
+          "resource": "repo://active/solana/cli.py#L387-L402",
+          "version": "repo-lines-v1:sha256:546a169678c69fcec1cb7582337eb5b900f60c83eaaa73e2113458f175ba804b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5NTFjMWFiNGVlMmQyNDI0MTQzZGI4Yzk0NGM1Y2I2ZTU3NzYwNWFlN2JiM2ExMDRmNjdkNmNmNDg3ZWUwMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwNWFlMTljNTViYjI0M2YwZDQwOWY1NmI1ODdkZGZhOTA4MWIxNDUxZjdjMDFhNTA0MzE2MjhjOGE4ZWQ1NzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhMmIzMGM1ZTM4YWIzMTBlZTNiMzZlOTdiYTQ3MmE1YWM2YjFlZDNiY2Y2MGI3NjM4MjVlZDg5Yzg5NmY2NDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiODhmM2U4NjZjZWJkNzRiN2NiMDliNjM1NjY3ZjUxYWNmMDQ1MjM0NTAyZGZhNmZiMTEwMGI0NzI1ZDY4ZGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c7a53f2eacc947acbd7b0e0613164560",
+      "statement": "The Move run bridges its findings only when --bridge is given.",
+      "evidence": [
+        {
+          "resource": "repo://active/move/cli.py#L352-L360",
+          "version": "repo-lines-v1:sha256:41583c6c0578c113e0c64f485131ff975442b395ee66506af805b4e389a1e5ca:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmNhNjI1NzY3YzAwMGQ0YjY1NTlhYzU1ZmIzNzQ4ZWUwMWYzZjUxN2QzZmM3YTA2OTcwYzliOWQwYzM0NmQ2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzMyNjIyMmMxNjMyZmMxYzkzZDYwYzIzYWEwNGY1YmQxYjIwN2Y2M2NhN2M2YjNmNmVhODVmZjJiNWJjODk3ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzgxNGM1ZDIyZDMwMjQwZGQ0ZmJhYzNiMTExMDE3ZWExOGI0N2M2M2Q4Y2FkNTU0NGI2MTk2N2I0OTQ3MTU4NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTU1ZWFhNDQ4MjViNGExNzQ4N2VjN2QyZDdhMmEzZjVmZWMwZWMxNGQxNGFjODBmNDUxNTEzZGJiZTlkZTY0MyJ9"
+        },
+        {
+          "resource": "repo://active/move/cli.py#L581-L585",
+          "version": "repo-lines-v1:sha256:9c930447b73d5f648fd705d61618815b1c07886a4ca3141015ac2ba41f8d835d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY5OTI5YzU3MjM1N2MzNmYyYmU1MmQ3NmRjZWRhYjMxNDkxMDY3ZmZiM2ZkNTRkMzNhODVmOThjZjViY2RhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRkNTA1Y2ZmM2VjMDM3MzYwZjczMDgyNGQyMjg0NTNlZmU2ODliNjljODNjNzg3MmRlNTM0ZDYxYjE5OGE2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2FkOWQ4ZDAyZTJlMTdjMzgwYjkwNTdjZGE3MTUwN2ExMTY5MDQzMzIwNDExNDYyNzEwYWJlMmJmNmUxYmJiNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjY1Mzg5ZTJkOTJjMDk1ZjU0YjkxYTZlZTMxYTg4ZTBjZGEwMmFiZTYxOTY0NmRjNDc3ODhjYzk5ZGQzYmE2YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a15b6ad4c7c477c9159ab0563ed5061",
+      "statement": "In the Solana, Move, Stylus, rust_wasm, TON, Sway, ink! and Cardano packs the run command always skips external tools, because skipping is the default and has no opposite flag.",
+      "evidence": [
+        {
+          "resource": "repo://active/move/cli.py#L585-L585",
+          "version": "repo-lines-v1:sha256:5dd505cff3ec037360f730824d228453efe689b69c83c7872de534d61b198a6b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRkNTA1Y2ZmM2VjMDM3MzYwZjczMDgyNGQyMjg0NTNlZmU2ODliNjljODNjNzg3MmRlNTM0ZDYxYjE5OGE2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRkNTA1Y2ZmM2VjMDM3MzYwZjczMDgyNGQyMjg0NTNlZmU2ODliNjljODNjNzg3MmRlNTM0ZDYxYjE5OGE2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjZlZjU0MzgxNmMyYzE1MTc4OWM4MzUzZDQwNDJhMjUxNDkwODUwZGRkOWY4MGJkZjA4ZDllNjkwOGY1MmE3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjY1Mzg5ZTJkOTJjMDk1ZjU0YjkxYTZlZTMxYTg4ZTBjZGEwMmFiZTYxOTY0NmRjNDc3ODhjYzk5ZGQzYmE2YyJ9"
+        },
+        {
+          "resource": "repo://active/rust_wasm/cli.py#L596-L599",
+          "version": "repo-lines-v1:sha256:d075d3d49706a1fa77af096d7a29d133c8d077e8451f07779f356c5bf06e4cf7:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY5OTI5YzU3MjM1N2MzNmYyYmU1MmQ3NmRjZWRhYjMxNDkxMDY3ZmZiM2ZkNTRkMzNhODVmOThjZjViY2RhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzZmNDczMTRiNzEyZDk3OGVkMTExZTZjZjMyYjBkMmY0NzlhMzY5NDVlZGIxMWRmNjJlYTA5Yjc2NDVkYmE0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTUyNmE1OWI1MmRhMjU1YzdkYzA1OTczMWI1YjM5NjhjNjU3MzI5NjFkNjVlN2MyYzg4YTgzMzc5MDE5YTkzZCJ9"
+        },
+        {
+          "resource": "repo://active/solana/cli.py#L590-L595",
+          "version": "repo-lines-v1:sha256:7417406d4e15c4841ddd41687339a155f8e698b44a5f6ad7bb66dd1b1683615c:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY5OTI5YzU3MjM1N2MzNmYyYmU1MmQ3NmRjZWRhYjMxNDkxMDY3ZmZiM2ZkNTRkMzNhODVmOThjZjViY2RhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjI3YWRkYzYzMGZjYWI0NTkyYTVkZjU4YmRjYTQ4ODVmNGM5NGM5MzYxNDhiN2E2YzE1OGEyZmQ1NDNhZWMzMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzZmNDczMTRiNzEyZDk3OGVkMTExZTZjZjMyYjBkMmY0NzlhMzY5NDVlZGIxMWRmNjJlYTA5Yjc2NDVkYmE0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmNjNjVkNGZlMTdiNWJiOTNiOGViZTYwMTU5NDc4MzZiMzRmMTI1OWRhYmFiYWRkMWFjY2JjOGQ0OGY0NmMzMiJ9"
+        },
+        {
+          "resource": "repo://active/stylus/cli.py#L638-L641",
+          "version": "repo-lines-v1:sha256:d075d3d49706a1fa77af096d7a29d133c8d077e8451f07779f356c5bf06e4cf7:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY5OTI5YzU3MjM1N2MzNmYyYmU1MmQ3NmRjZWRhYjMxNDkxMDY3ZmZiM2ZkNTRkMzNhODVmOThjZjViY2RhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzZmNDczMTRiNzEyZDk3OGVkMTExZTZjZjMyYjBkMmY0NzlhMzY5NDVlZGIxMWRmNjJlYTA5Yjc2NDVkYmE0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDU1ZjFiNzk3YjRhYTAwOTA1YjEwNzNmNDQxODY0ZjQ3NDNiNmFmYzE1OTI4OTU4MDkyNDdmODViNTlkYTMzNCJ9"
+        },
+        {
+          "resource": "repo://cold/cardano/cli.py#L524-L527",
+          "version": "repo-lines-v1:sha256:ef986fbccde52508a15ce825d5ab476fc04ab93188a004231825b6f93f4030bc:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY5OTI5YzU3MjM1N2MzNmYyYmU1MmQ3NmRjZWRhYjMxNDkxMDY3ZmZiM2ZkNTRkMzNhODVmOThjZjViY2RhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzZlZWRmYzEzZmQwMzlmNzEwZTE5ODY4Y2UwYmI0MTIzNmMwZDllY2NhMjE5MjBlMjZiMjdmMmIyODhmNmEyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzZmNDczMTRiNzEyZDk3OGVkMTExZTZjZjMyYjBkMmY0NzlhMzY5NDVlZGIxMWRmNjJlYTA5Yjc2NDVkYmE0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2E2NzA0MDVlMGE1NGNkMGJkMzk1NGYyZTNmMzk3YTA4MWY1YzgyMjk3YzkxN2IxYmNiNjYzOTMzMjRhYWZjYyJ9"
+        },
+        {
+          "resource": "repo://cold/ink/cli.py#L541-L544",
+          "version": "repo-lines-v1:sha256:6fb9c0152d58f319daeec5db672b26b09335b09a940003c40c758a7bd66f95ae:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY5OTI5YzU3MjM1N2MzNmYyYmU1MmQ3NmRjZWRhYjMxNDkxMDY3ZmZiM2ZkNTRkMzNhODVmOThjZjViY2RhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDdjNWM3NWU2ZDVhMDk0YzgxOGJlMjgxNGQzYTg3YTdmNDBmZjgwNmNjN2VjYzY3MzUxYzRmZDA5YTk4ZWU0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDQ5ZjJjYzM3YmNlYmYzZTZiZjU0ODFjNmQ4ZTU4MWYxMjgwOTljNGQ5OTNlYzg1OTNiMmU1Yzk2NDRhMGI0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGRiMzJjZDc5ODQ3MTg1NTZlNjY2MTNjMjAyYjhjOTJjODdjMTRmNDhlMDBiODZiODFiOTQxYTBlMGZkNjM5ZSJ9"
+        },
+        {
+          "resource": "repo://cold/sway/cli.py#L493-L496",
+          "version": "repo-lines-v1:sha256:f256f63a6e66c252cb4ed6b3226726c8c8c33872d1c4082ff74c66b961499be2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY5OTI5YzU3MjM1N2MzNmYyYmU1MmQ3NmRjZWRhYjMxNDkxMDY3ZmZiM2ZkNTRkMzNhODVmOThjZjViY2RhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGI0MWYwOTczNGQxMjIwZjZmZGU5NzA0YmE2YThlNDhhOGFmYzIxMGUxYTEzM2U4NGQwNTkyZWI5Y2U2ZDk2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzZmNDczMTRiNzEyZDk3OGVkMTExZTZjZjMyYjBkMmY0NzlhMzY5NDVlZGIxMWRmNjJlYTA5Yjc2NDVkYmE0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGMyZDRhYjExN2UxYmRlNzliMDMxN2RjOGM1MGUzZDI4ZThjMGU5M2Y4MTkyMWIxMDZlNWUxNzM3ZDEwN2FlZSJ9"
+        },
+        {
+          "resource": "repo://cold/ton/cli.py#L537-L540",
+          "version": "repo-lines-v1:sha256:6915145d484f403f2d17d427307c28fef22acb2be253d2125cadbbd244209234:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY5OTI5YzU3MjM1N2MzNmYyYmU1MmQ3NmRjZWRhYjMxNDkxMDY3ZmZiM2ZkNTRkMzNhODVmOThjZjViY2RhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzZmNDczMTRiNzEyZDk3OGVkMTExZTZjZjMyYjBkMmY0NzlhMzY5NDVlZGIxMWRmNjJlYTA5Yjc2NDVkYmE0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTY0MzQ5YjhlZjRmNjE5NjIyODJmZTVlZmU5NzczZWQ4Y2M4ZWU5MTY1ZGQwOWRjYjU5NjVkMDVjZjAxYTY1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_69eef246371e49c78962c1f1e468a1d8",
+      "statement": "The Soroban run skips external tools by default and starts them with --no-skip-tools.",
+      "evidence": [
+        {
+          "resource": "repo://active/soroban/cli.py#L614-L618",
+          "version": "repo-lines-v1:sha256:2b7ba2e1dcb78b236fdd8c572d70da4ad43ca46285afd42f2ca03da480f05554:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY5OTI5YzU3MjM1N2MzNmYyYmU1MmQ3NmRjZWRhYjMxNDkxMDY3ZmZiM2ZkNTRkMzNhODVmOThjZjViY2RhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzZmNDczMTRiNzEyZDk3OGVkMTExZTZjZjMyYjBkMmY0NzlhMzY5NDVlZGIxMWRmNjJlYTA5Yjc2NDVkYmE0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjlkMjVhZGVhOTA5MzUwODM3NmI1NDE2NTIxYWYyNDU4OGYyM2QyMDY4NDE5NjkwMTA4OTM0YWMxMTEwZWM2MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8af8b01019cd452baa2ea27c3ea0a503",
+      "statement": "The Cairo and CosmWasm runs always pass a fixed skip to their prover, and cosmwasm-run --skip-tools leaves the Kani step out.",
+      "evidence": [
+        {
+          "resource": "repo://active/cairo/cli.py#L335-L351",
+          "version": "repo-lines-v1:sha256:090aa82f7dd6e25566e21ab964093a4d06951d7fb7688f8e42d40dce435a35f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0NzliNjIyNTE3OWZmM2ZjYmMxNjIxOGY5ZGM5ZTMyNjA3ODdiZmNiODNmM2VmODU4MzAwZDExNTY3NzdkYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3NmFlZjk1NTk1ZWY3OGUxODVhYzI3OTQyZDU3NTk2YzY3OWZlNTYwZjRhNzk2NjA3M2ZjZjA0YTQyYzgxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5MjczODg1ZjNhYzYxN2IwM2YzOTRjNmNkMDIyOGExZDBmODdlM2YwNmJhNzNkMTlkZWU1NDM5MmIxZWRlYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyM2IwODc5OTMyMGJhOTFkZDdhNmYwN2ZjNDMyNTMwZDg3YTAzMjdlZGE2NzJmZWZmZDkyYmNmMDVmNTNlZTUifQ"
+        },
+        {
+          "resource": "repo://active/cosmwasm/cli.py#L312-L338",
+          "version": "repo-lines-v1:sha256:d78e29d3f030298b0c255a66eb91b84211e29bf99c3f46fbc92e6cb0fc3102e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwM2I5MDU5N2QzZTkzNmU5NzM1YzIwMzg1Njk2ODk3NWZiYWNiNzZkNTg3M2E0MDNlYzY3OGNhMmI0MTk4MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkM2QyNmU0ODlhNDczYThiOTk5NTkzNWRiMTJiMDU3YmRmNmQyNTdjNDUxZDhkMmY1ZGNhOTQzNTBjOWFjMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiNDJlNDlkOGVkZWZiYzc0ZmE3YzlmYmNjYjIyZGI2NDJlNjUyYWU2NjJhZTViMGQ1MjM3YmQzNTJkZWVlNDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_425c2f63c3f044b1917599fa65499d35",
+      "statement": "The Circom run uses circomspect and the proving tools unless --skip-tools is given.",
+      "evidence": [
+        {
+          "resource": "repo://active/circom/cli.py#L174-L196",
+          "version": "repo-lines-v1:sha256:b4903df845fe2d7cc0e41f34ffa5a27ca55b932f0ea2a2dabda7351cd4f57ca3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0MjJmMzVlNzBlNjU4MDA5NTQ5ZWUyMDUyNjNhMWZhMzVlNGRjOGRkMzZmYmRhNTg5NDRmNjMwNDA2N2FhMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlYjkzZGM3ZDdhNTU1ODE2NjNhZjdmNGQwOGRmNTkzNTJiNmQwNGE5MzVhYzkyNmJlNDFjYjUwYTA2YTNjYTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxZjVkOTcwYTA5MTI1NmUzNzFhOTlkZTNkMjZmY2RhNWRlODI2YmJkMjkyNTFlYWM1YmYwZjVkMWUxYjEyYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlMDNiZGM5NjE4Yjk1NWU2OTQ2NDdiNDdkZGYxNTg5YzczMTIyODYxM2JhNDJjNGEwMjBiZDc4YmIyMDkyYzYifQ"
+        },
+        {
+          "resource": "repo://active/circom/cli.py#L290-L296",
+          "version": "repo-lines-v1:sha256:7b68e425461f0c4e7ba34efea3f5d141d011ecc90d372a9423f802590cfaf3c4:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTM5NmU5ZWIwNDk3NzNiYTMzNThmM2M0YjFlMTU1NWE5OGM5M2EyODkwZjQ5Njc3YTVhMmQzMjRlZDZjNjE1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTZhYzUxN2U3YjgyOWNkYTQ1MGYzZjEzNGRmYjk4Y2EwY2EyMTY4YzVkODAxMWQ4MmIzYTAxYWQyM2Q3OTZmZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDNmODlhNGE4NWRjNzhmZTQ4NzhkNzIxNTM3NzdmNjg2YjVkYTkyYzgyODM4YWNlN2YwYWNkNjA4YWJlMjI1NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_125eca8856a64ecbb912393119f27fe8",
+      "statement": "A wrapped analyzer that is skipped or missing returns an envelope without a run instead of raising an error.",
+      "evidence": [
+        {
+          "resource": "repo://active/solana/integrations/_external.py#L92-L118",
+          "version": "repo-lines-v1:sha256:a8087f74ae2f872d17f7679d5bd8ddd9d0cf145d95103ed71e791a3091648e02:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyYjI3Y2E0ZDlkMGZkNjljYzllZjExZjFkN2M3ZTYxNjY3ZGMzMTU5NGM5NjAyYmI1YjU5ODczMjk0NjViM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlZGJmZDdkYTcwZWZkZWFiZGY5MDk1YzM0MWIyZWNjMzk5YTY2ODU5NzhiYmI0OGVhODlkNmQ3ZTBiYjg4NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0ZTJlOTIwMDY0Mjk5NWFlYzMyYmU3NzM3Y2U1YzM5MzEyOThlY2Y4YWVjZGI2Y2QxZDhhYzU2MmEwMTA0NjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T23:40:00.273Z"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "updatedAt": "2026-12-24T00:07:03.232Z",
+  "command": "update",
+  "gitHead": "d1e49e93722b053ece40734f1460d396c7070d77",
+  "model": "host-agent/claude",
+  "status": "complete",
+  "layoutFingerprint": "771bb0cb4e7940c042468f21912e23743889c7f967f718eeb287d8574517f466",
+  "language": "en"
+}

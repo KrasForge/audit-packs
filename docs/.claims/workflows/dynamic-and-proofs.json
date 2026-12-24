@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c861fc0b9552283abcd9aa5a2c5a0bfd0a23abdf54ef6ec341ff4bdcecd366aa",
+  "claims": [
+    {
+      "id": "claim_c81df9b0b40544b5b40e5d34470b2e88",
+      "statement": "Kani harnesses are generated from threat-model invariants as scaffolds with TODO marks, and are not proofs of the contract by themselves.",
+      "evidence": [
+        {
+          "resource": "repo://active/rust_wasm/kani.py#L101-L136",
+          "version": "repo-lines-v1:sha256:ca97ce3fa3d9a0cbdcd19abb305da4e34a45f685d91148f1beccaac4ca2ef340:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwYmM1YjJkYWJjNmJmNjI2OWRlYTFkYjVmZDBiZmM5ZTBkY2YyZjdlYjE0YTVmMWYzZWIxODU5ZjdmN2YyYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhZGM2ZmZiYjZiMGJhYTlhY2FhMWEwOGViODI1NTc1MWZjYTIxYjYzM2VkMjliYmFjY2MxYTg4MzUxMjU1OGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkOWQxOTZhZmY0NDhlNWI4MzE4ODQwYzJhOGI2MjJmNzUxMTA0Nzk5NjkyY2IyMjNjYjAyNTgxMTlkMDUxMjkifQ"
+        },
+        {
+          "resource": "repo://active/rust_wasm/kani.py#L8-L21",
+          "version": "repo-lines-v1:sha256:92aad55f2ffc19d74f70f36332c10e1456ed67c9684b50c1efc522028410c5cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxNGE5NDNhMjE0MjQxZmY2YWI0NzJlMjY0ZWVkNjc2NzYzYjlhMDJkY2M5YTI1OTM5NGQ1NGRiYTdhYmVkZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllZmEzMDU2ODM0OTZlZmY4NTY2NzFmZTRlZjQwY2Q2YTYxNGYyYWIzZjU0YmE3N2U2MDFhZDY1MzQ3ZTA1NTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1YjZlODcwNmI0MzA0N2YyYTZkYjY3ZjEzMjYzODU5NTYwNGU2N2YzNjk2Njg3NmNlMDE1OGYwMDUzZTZiZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a8ac609b1d1446639100feee5ea148c3",
+      "statement": "Solana exploit stubs fail on purpose until an auditor completes them.",
+      "evidence": [
+        {
+          "resource": "repo://active/solana/exploit.py#L18-L24",
+          "version": "repo-lines-v1:sha256:1e248e9d4860034233a0613d2124962d91f5d2f2eaaa97e60e83eae8947ba7c9:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2YwMzUwZDFhYjhlYjIzMDAxMTVjMTA4MWFlNmY4OWRjMDJmZGFlYzNhYTgwOGQ0ZWYwNjgyOThmNzI5ZGFkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMwM2VjZGQ0YTRkMTBmMTljNzNmZDQyZmQxMjQzN2ZkMzM1NGE4MjY4MTYwNWRhNTI1NWE5N2EzOTA2OGRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzdhN2NhZThmNzE0MDhiYjM3ZTNjMjVmOWJlODBlZDg2MzlmMDk5YjBkY2Q2ZmJjOTQ0MTU2M2RiYzlhZGIwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTViNmU4NzA2YjQzMDQ3ZjJhNmRiNjdmMTMyNjM4NTk1NjA0ZTY3ZjM2OTY2ODc2Y2UwMTU4ZjAwNTNlNmJkMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac72045a6dbb44a6a6c7dde391506b34",
+      "statement": "Harnesses and the Kani result are written even when the tool is missing or skipped, with a skippedReason.",
+      "evidence": [
+        {
+          "resource": "repo://active/rust_wasm/kani.py#L276-L293",
+          "version": "repo-lines-v1:sha256:a3ee077670aa436d6b63515c40861f2882c6a63fc80fcdb8f53f2d94d72dacc7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiYjY5YzJkMDE3ZWQyMTMwOWVhMzE1MTUyNTk1OGI1YTJmMWM3ODk2OGQ2NmNiMzI3OTVhMzYyYjEwNzk2YjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMDg1MWFjNWEwNGQ5MDdlNjRjOTA4ZTUyMDQxMDI4YmI4M2ZkMGZlYWE3Y2ZlNTdjYjBjZmM4NjQxNDA2NTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1Y2NkMTkyOWNiODk2NjAwYzczMjA3NTgzNTEwYzE1NmFiNmQzMTNhMGFiMGU1NzAxMWE2YjY4ZjMxMmVhZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f78b063a7bbb43a6bde20d49712f6fb0",
+      "statement": "Panics, invariant violations, failed assertions and failed tests in the output of a Solana dynamic run become findings.",
+      "evidence": [
+        {
+          "resource": "repo://active/solana/dynamic/run.py#L48-L93",
+          "version": "repo-lines-v1:sha256:d641569bb0b22a3fef5fc496489cbf1fc6c489a2fe57d4a9c8071e48ba1e3ea4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkZDk3ZDRkYzUxOGQ1MzZmN2UzNmZjYmE4Y2UyYWZlNjAxMWZhZTRlYTRmMTBmZDQ4NjFiNGI3ZDU5NTU3ZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViYmYyNTA4MTJlZjU0YWE2MTU2MjI1MjY3ODg2Mzk2NTc4NTVlMTRhYmNhNmNhM2VlN2MxNTdjMDg4ODBmNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0ZTJmYWYyYTRmYTk2OWI4YTZiMzJjYWVjNWQwMzY0NTQ4ZWU2MTZmZjg3OGViMWYyNjhjNmUyYzk5NWRhYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5NTU0ZDcyNmU5OTZlNTc4Y2EwZjQ0ZTBlNGEwNDYwNWEyZDRhYWVhNDI1MzIzM2E4MzkwYTcwNzEyZTA1ZTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3685f3944c49487da7cbcd04bbc1a655",
+      "statement": "The Circom witness check asks through Logos and Z3 whether two witnesses with equal inputs can differ in an output, and checks a reported pair against the constraints itself.",
+      "evidence": [
+        {
+          "resource": "repo://active/circom/dynamic/witness.py#L1-L11",
+          "version": "repo-lines-v1:sha256:9fddf0a936a1f954bd1617eec12bb8f8d9e0cf05646d49d7bd79b007ec86a131:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljOGQ4Y2IxNjMwNGNkMTQyYTVlZjY1NmRiY2FmYzIyZDliYWNjY2ZkOWFiOTVkYTBkZDIyZWRjNDNhNjg5NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1YjZlODcwNmI0MzA0N2YyYTZkYjY3ZjEzMjYzODU5NTYwNGU2N2YzNjk2Njg3NmNlMDE1OGYwMDUzZTZiZDEifQ"
+        },
+        {
+          "resource": "repo://active/circom/dynamic/witness.py#L156-L183",
+          "version": "repo-lines-v1:sha256:83680fd37ffae42bb24d87326bb725be89960ba32d603e9d34b2720ba987ebc7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxZDY4ODAxYzM0ODAwNjU2MjA5YWIyMDQxODhjZTg2MGMzZTA0MTkyYzJjNThiZTIwZmI2MmEzNDU0OTljODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjODkzNzc4NWE4NzgwMjVhMDdmNDAwMmQyNjE3MTNlMThhZGU3ZTgzMzNmZWVmMTA2Y2NhMGMyNTdkZWE5NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyZDY4ZDMwM2FlOGYwNWVhZTczYTA3YWExODg4ZmE1MTY3ZDY2YjJhNGQwOTRkMTlmYmIzNWM1MTE5ZmQ1OTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_68b1bdff09df410492d5eba79ade2e29",
+      "statement": "The witness check refuses circuits with more than 2000 constraints or with custom gates.",
+      "evidence": [
+        {
+          "resource": "repo://active/circom/dynamic/witness.py#L26-L27",
+          "version": "repo-lines-v1:sha256:09adc6498e9b78d1b04be116d4d5c0d77600d2f04a7b1765c6287f7c2c57c503:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmY2MDUzODc0YzhhZWMwMWUwOTQyZjY0ZWIwMjMxYTY3YmVhMWJjOTE4NDRkNzkzMzI5NzgxNTBjYTRmYzg0NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTA2NTA3MzlmMjk3ZWVkZjU1NTAwMDhhYmE4Mzg3ZTc4MTk0YzE5ZGM1NzljN2Q0NWQzMTI5MDkxODk1MjZkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDYyYTJmZTc2MDI2YjBlNDNiMzAyNWRlYmI5ZDMzZTdhN2RhMTNmNjJhYmUxMTJlNWUxY2VlNzZhZWU5ZGYxOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODU4YjQ3NzM0MmY5NTE3MGZmNmM5MTNhNDM3YjRhODRlNGI5ODZlNDdjMGUyOTAyYmRiOTdmYmI1ZDYzNzE0YiJ9"
+        },
+        {
+          "resource": "repo://active/circom/dynamic/witness.py#L69-L79",
+          "version": "repo-lines-v1:sha256:3f4d2aece7bf303049dccf3de2ab5dfca7e628e7cd1ad0b83edc978681cbabff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNGEzNDY4MzhmYWMxZGNmNGQ4NjgxYzE3ZmFlMjU3MGNiOGRiZDhkMjA2NTgwZTA0NGE0MzhhMDA4YmVjZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1NTIzMTI3ZWY2YzdkNDUwYjE4YzU4ZjgxMzIxNWNlMDE1YjI3NDI1ODZiZmY4NzQ1YTJmNTEzNGEyMjFjOTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwNmFiNmExNWFlMWRkNzNjZmVmZGUxMDZmNjI1YWRkNWI3ODFhNmRmNTE0NWMwZDg0NzEwODVjZGZkNmE4N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkNmUwODE2OWQyMTQzOGRmZDkyYTJmNGIzOWI0NWQ0NGQwNzUzY2Q5ODdhMTNiYzIxOGRiMGYyMjgzMjY4NjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eebba5a83d6e4382a64db4f739680f28",
+      "statement": "The proving step compiles only the first circuit file found and gives the witness question at most 60 seconds.",
+      "evidence": [
+        {
+          "resource": "repo://active/circom/dynamic/prover.py#L19-L20",
+          "version": "repo-lines-v1:sha256:96ffcb50a6c9b7752867a2cd9bdd31c407739edd12edf29523cb49f7157c3f27:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDM5MmE4MTQwNmNjNjc4M2I2OWYzMjQzNGIzODY2MmI5NGVhODMzMGEwYzY3NTVkNzY5Njc2N2FjYjUwYzNkOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODU5NjVmZmYzODRmZDE3YTZjNDcwN2ZlMWZlZTg1YTFhMmM2NjFlMGY5ZjZmNTdlYjgzNzRkYzQ4OWFlYThlZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjhiNWIwYTQwY2ZlYjAzNDVlNTg3MTExMmQxNzJlN2Q4YWMzNWU1NTExYTc5MTZhYmZlMzNjYTE5ZWIzZjBkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTc3NDIyMjM3NTE5NGZiYzQ1MGIzZWY1Zjk3NDBjMmI3YzM3NmZjNmExYzAyNGI3ZTExOGEzMThlN2NiMmQzZSJ9"
+        },
+        {
+          "resource": "repo://active/circom/dynamic/prover.py#L52-L71",
+          "version": "repo-lines-v1:sha256:651fed6d3cf4a1ee1eb4c9f893b5737def588c737131eabcd5a76dc5c18aebbf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4ODFkNTdkYmEwOWVhYmNjYzI4NjEzYWJkOWNjN2VjM2ZkMWMxZThkNjc4YTIwMDBjYTg0ZWQ2ZjRmOWVkYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyY2ZlNTY2NWY4YzE5M2ZjZjY1MDAwYjg3ZDQ4NjQ2ZDFkYjZiNDdmNjJiZDFmN2MxOTJhNWQ1NmRjNmM5ZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzN2EzZmZkZGUzYjg2YjQ1MWQ1MThiOWQ3YmY5ZGFmZjZmNjZhMTFjMzA5MGY0MWI3MmYyYWY2ZDUwMDgwN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3YjQzNmE4OTEwNGEzYzc4ZDJlNDExZThlYTNkZjM4ZmJjNzA1NTVhZDg1NjZmMzBmMTliYmNhYjQ1ZWE1ZjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b7b2d96fef684395a1196a66cc7b2338",
+      "statement": "A setup transcript that cannot be verified is reported as unknown and not as failed.",
+      "evidence": [
+        {
+          "resource": "repo://active/circom/dynamic/prover.py#L84-L97",
+          "version": "repo-lines-v1:sha256:0fa72c8a9cd56e5f5bae5e7b203419dc0038bdfd1a19311d6bc7107324ab81e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwZmE5NTQyZTcxNGYzMzEwMzBlMmQyM2QyODEyMjg5MTcyYjk3ZmIyMDc3YzcwYjM1YTUxOWZkNzRmZmRjODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjZWQxYjUxNjcwMzliZGM1YmJkZTRhNTI4OWNjY2ZmNTEwMjgwNDBkNmNlY2I1NjJiYjYzNzhhNjM1MDQwMjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1YWM4NDhkNjU2ZGQ1M2M1NmZmYTUzMjhhNmQzMWVmNTU2NTY5ODk3YmQ5MjE0NjY5ODlmZDNmOTRkNmUxMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxMjkzMDc3ZjM5MmIxNmI0ZDc1NGMzZGJmNzU4NDU5MGY3MmZkMDE2OWE4NjE0YzNkYzAyYjgwOWE2NDA0MjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8275f6485b0b4b06ad4726352a223b23",
+      "statement": "Cairo, Move, TON and Cardano generate invariant harnesses for snforge, the Move Prover, the TON sandbox and Aiken.",
+      "evidence": [
+        {
+          "resource": "repo://active/cairo/dynamic/prover.py#L1-L23",
+          "version": "repo-lines-v1:sha256:3e27b1216b7607897722c3eaf668ec616cae64c4489b105c52fc2b711f163533:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0ZjVhYzNhMmU3ZWZlODEwNDAzMDRiNTJkOTNmYmU5MjAyMTg2NzJiMzgyODdjNDhhYjZlYWYxOWMyYzBmYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1YjZlODcwNmI0MzA0N2YyYTZkYjY3ZjEzMjYzODU5NTYwNGU2N2YzNjk2Njg3NmNlMDE1OGYwMDUzZTZiZDEifQ"
+        },
+        {
+          "resource": "repo://active/move/prover.py#L1-L18",
+          "version": "repo-lines-v1:sha256:66f378a856ddb7bb7de49baec790f6e95e782637eebbbf7cf092a4ec7639fe9c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMjQwMGVlMjcyZWQ4MmNhZTk5YTUyMjMxZTQzODQxYTM3YzYyOTViNDBkYTk4YjZjOWVhNjY2NzBmOTE5MTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1YjZlODcwNmI0MzA0N2YyYTZkYjY3ZjEzMjYzODU5NTYwNGU2N2YzNjk2Njg3NmNlMDE1OGYwMDUzZTZiZDEifQ"
+        },
+        {
+          "resource": "repo://cold/cardano/prove.py#L1-L10",
+          "version": "repo-lines-v1:sha256:e9d7ca99a86d6d0bf2a671f5b56e60a3df3c6fdfd4a2fb0099e4fe340ef83e72:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0N2NjMjNjYmY4YWIxOWQwM2VhYzg0MjhmZmYzYjE0MGI0ZDY0MDAzNDM0NGY2OTk4NjEyMGY1YTFiNTMxMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1YjZlODcwNmI0MzA0N2YyYTZkYjY3ZjEzMjYzODU5NTYwNGU2N2YzNjk2Njg3NmNlMDE1OGYwMDUzZTZiZDEifQ"
+        },
+        {
+          "resource": "repo://cold/ton/dynamic/sandbox.py#L1-L27",
+          "version": "repo-lines-v1:sha256:e165cc0718c8f0f8a9e193c4dfeec483fc76592855ce0633ba64f95fa671eb1c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjZjE5ODkyOWI4MDM1NTk2M2NiMDkyYTBjZjhhZmNkY2E2YjA3YzIyOGQ3ZDk5N2UwMzUwYzk1MjZkNDcyNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1YjZlODcwNmI0MzA0N2YyYTZkYjY3ZjEzMjYzODU5NTYwNGU2N2YzNjk2Njg3NmNlMDE1OGYwMDUzZTZiZDEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T23:40:00.273Z"
+  }
+}

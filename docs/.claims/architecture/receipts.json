@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f48814509b766bf4a83959a7bc5b9f2be2aeaebfb62a2f35e8f628673f8c4b28",
+  "claims": [
+    {
+      "id": "claim_dbe5a1222a1d4beda75499b00d95896d",
+      "statement": "A finding is validated only after its named test ran and passed, and editing the test file afterwards makes it a candidate again with a recorded reason.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_receipts.py#L36-L66",
+          "version": "repo-lines-v1:sha256:2d60799671a25729831cd9d2325e0b3a7088e3387fd3332dc642434543fc6979:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxYzM5MjQ4NzdjZmQ0NTgwODBiZjg4ZWFlYjNiMDQ3Yzg4NjQ3ZDg5OGU5OWE2YjA4MDA3M2MzNDg1ODExMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3OTIzMDBlYjRhZDA5YjY3ZDM3NmI2NjM5NTBjZWMzYzgzMmM4YTZkM2M2YmUyOTBkMTZjMzM0ZmEyM2VlODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1MTY5M2YyZjRhMTMxNWFkYTA4OWYxZjM1MGZiZmE4YTQ0NThmY2JhZTY0N2I1YTFlNzYzOWYwNDljMWYyOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2NzNhNDNlNzYwNDlmNDNkODlhNjY0NzljZGUzMDA2NDY5Zjc2YjkxOWU3ZjIxNDEwMzY3ZDU2ODM5ZTIxMDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0490c25523f64a63abbe381145fca7ef",
+      "statement": "An exit code of zero is not accepted as proof, because cargo test exits with 0 when the filter matches no test.",
+      "evidence": [
+        {
+          "resource": "repo://audit_packs/registry.py#L3-L6",
+          "version": "repo-lines-v1:sha256:41623aaf663a42704bc58b698e33f02435dd40d2a2d81aede7af4040514abf2b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjBmNGZkYjRiYjJlYjRlNjI3ZTJkOWFhNzliM2RlOTAxYjliMjFkY2ZmY2VmZDQ5YzgwYzhjYzQ1ZThjZWU0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2I1MTA3MjZjMjRlNDAxM2Q1ZGZjZTNhMzNhYjZkZTJjOTAxODQxNGNkZThiNDY3ZmNlNDcwOGU5MTU0NTQ1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjcxYTNlMjhlNzYyMWNhMzI2YjdiNDQxYzlmMzI0ODkxZTQyNTMyMzhmNmVmNWM4NjYxMTJkMDA5NjVkODY1MyJ9"
+        },
+        {
+          "resource": "repo://tests/test_receipts.py#L47-L52",
+          "version": "repo-lines-v1:sha256:cf3148f8d33696157b01321413508f86db6b1106cc9446b159c16dfd8f5b8f52:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVlYzg1ZTE2ZDk4NzViZjFjODZmNzIzZDU0OWUwODI3OThiN2ZiNGZkNWIyZmI4NWNjOWNjOTJjZjI4Y2U1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzlhYjc1NmRkNWRmMmMyMzg1MTU1NTllZjhkNDNhYzQ1MWFiZDRhNzg0ZmQ3MWM3YTZlNGU4NmY3NDgwMmQ4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDQ0MzczMDNlNmY1NDA0MmFlMDExYThhNGJmYjRiZGYyMmM1OTUxZWQ1ZjFhNDA2MjMxNWU3Y2QzNTBjNzIxOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTVlNTY5ZGI4MWQ5ZGMxZWMyMzVkNTE3MzFiMjQ2YzUyOTQxMTA5OGE4MzFjZTJlODQ2ZTJkNTk0ZGM3OWUwYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f131d9a78a3e4c14a2aa5c9a95649665",
+      "statement": "Only the cargo and kani patterns were checked against real tool output, and a wrong pattern in another runner fails closed.",
+      "evidence": [
+        {
+          "resource": "repo://audit_packs/registry.py#L7-L10",
+          "version": "repo-lines-v1:sha256:e74f08871e66825ed584c0b5f65f8ce6bfd5ecf554d5d5f41c7f8f1bc35a4803:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmZjNjRmY2I3ZmE0NTdkNjRmZjFjZGYxYjFmYzU3NDQxM2EwNzg4MzYwYjU2MWE5MzM4MmY2Y2NiMjE5ZjBiMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGZhNGFmMGExMWMyOGQzODdiYzIzZjljOTMwOGYxZTFiMjFhN2YyZmY4ZWY5MjRjMDNjZTU1YjU4YjEyMmQzMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTJmNzQ5MDA4MTQxMjBiODg1ZmNjMDIyNDFhODI1OTk2NTQxMmY1YTA5NDQyODZjNDUzOGFhMWVmZjVhNDc5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWFhZjc2MzdjYjZlN2U1ZGI4NWQ2MzQyNzQ2MDE0ZGYwNDFjY2Q1NThhOTIwYjI5ZWI2YWM3MTlkN2JhZjVjMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5675c490435c4a3eafdef17019683dec",
+      "statement": "The Rust packs prove findings with cargo test or cargo kani, and a successful Kani harness means that the exploit outcome is reachable.",
+      "evidence": [
+        {
+          "resource": "repo://audit_packs/registry.py#L17-L30",
+          "version": "repo-lines-v1:sha256:693dac9dd7aced580c619d595f259c3970633b6fc9fea28957cac75a4ed6139c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNjIzNmIyYjFkNjZjNGMwNzJmMzgzODhmODBhYjQyNGRjZThlNmFlYWIzYzljOTMwYzc3ODEyZTMyNjgyNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxNTdhMWU3YmJiYTUwYjY4YzE3ZDI5N2ZjNjMyNTIwNDQ3NGM5MGY1NzI5OTk1ZDY1OTk2YWE2ZTBjOTY3MjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzYjUwY2M5NjBjZDY1YmM3ZWFkMzU0ZTQxZjYyYjBhYzhmYWY3ZjA4NGZhZjhkOWE5NGJiY2M0MmQ4YWNlZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1YTA3NDE0ZGE1ZjViM2I0OTg0ZmJlOWYxOTdkODRhNTUyYzAxODAwMGE3OWZlYzNkN2MzNmQ4YWZiOTM3MTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a92eeec558a423baf1aae2951452d89",
+      "statement": "Cairo uses snforge, Move uses sui or aptos depending on Move.toml, Circom uses mocha, Sway forc, Cardano aiken and TON blueprint.",
+      "evidence": [
+        {
+          "resource": "repo://audit_packs/registry.py#L55-L84",
+          "version": "repo-lines-v1:sha256:572baa123188bb6afb112672a68fa22771e349b65b74987923d0c87d8ecae292:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MDQyMWI4NmI2ODgwYTRiMDE4OTMxZTZmYzY1MGM0NDAwOWU1NzBkMzY3MzBmYzk3YTMyZTQxYWMxYWIyYmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2MDYzNzgyYjEwNjJhNWNlYzAwOGYwOTI5MDhmMjJiZjIyNzllMTViMmNhMzEwNTU3YTVjMmZjYjkxODgwYjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1OWFlZDg5YTcxNDgyOGU0MzFmNzQ5YzRiMWUyMzRjODRlYWU3OTQ5YjU5OTRjYTYyN2I2YmM4Y2Q3NjZiYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2OTQ3YTA3MGFjZWI2Y2YyOTdkNmZmMTA2ZDAwMjA1ZTM4MDY5YjAwMTM1YTI5MWMzNWY5MWQ0MzkyOWI1ZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1110abe65d1643fb8ee3742da3f12dba",
+      "statement": "Every pack must have a dynamic runner, and every runner command and pattern must contain the test name.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_skeleton_parity.py#L62-L69",
+          "version": "repo-lines-v1:sha256:21ab7af5e23e1777a3518379ec44850d331f98535a27e00160456a30d6a487bf:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmJhMDRmZTE5NzMxODEwMjFiOGE0NDk3OTU2ZDdjNTg4NWM1NzI2NWRlOTdhMzUzODkxOWQwOGQzYzljNTRkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGExZjE1Mjk1ZjIxYTA4ZmFiODZlNjE3MjhlMWVlYTQxNDE2YWFkYzJjOTg4YjVkYjA3ODU1ZjczMjk0MjRkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTkyNjE1YjQ4YWI1MjBlYjg2MjQ0ZDJjNjA2N2RmNzExZGZlMTQzYWNjYjRmYjE4Zjc1NDgxNjQ0NTUzZjk5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T23:40:00.273Z"
+  }
+}

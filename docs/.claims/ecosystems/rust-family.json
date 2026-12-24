@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:48c299adf067e1cd4f18efbfc0a632ff49947998966389f1dbdd0b2b2417aa66",
+  "claims": [
+    {
+      "id": "claim_1a621da22b4749429f4dc3a240c7e8c0",
+      "statement": "rust_wasm holds the helpers that the Rust-family packs share, and imports no specific pack.",
+      "evidence": [
+        {
+          "resource": "repo://active/rust_wasm/__init__.py#L1-L10",
+          "version": "repo-lines-v1:sha256:62f99c12ee8e74419d720e4ba08f919b3767a9117ad1b19c33257fd759ac8358:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkY2FhZmEzNTU5NWEyOTA4ODIxNTIzN2M3MGE0NzRjMjYyNDY3OTE3NjVjMDM5NmNmYzJjNjI5ZjZiY2MxYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_18a0ed69f56a49f2bd7495748beed9f0",
+      "statement": "The overflow scan reports unguarded arithmetic on amount-like names and reads whether the release profile enables overflow checks.",
+      "evidence": [
+        {
+          "resource": "repo://active/rust_wasm/overflow.py#L1-L13",
+          "version": "repo-lines-v1:sha256:94aaae2cb74b34532fef52ac4cfd8ca7d4851d99b39544c2a1862e2e3a45b0f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwMDI2NWNlNjNhZGMyNzc4NTUxNGU2YTY1ZGIwN2YzY2JjYWNjZGE5M2YxOTMxOTNjZGFkNTA0NjFlOGFlMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1YjZlODcwNmI0MzA0N2YyYTZkYjY3ZjEzMjYzODU5NTYwNGU2N2YzNjk2Njg3NmNlMDE1OGYwMDUzZTZiZDEifQ"
+        },
+        {
+          "resource": "repo://active/rust_wasm/overflow.py#L53-L87",
+          "version": "repo-lines-v1:sha256:cb4113d77c529cec59c6b9be8a06c36b64a23110d1f1bde345a7271c35e431a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4NzNhNjFjZmJlMmY3NzZmZGYwNDI3MGM2Njc3MGQyYWIzNmY0OWE0ZTc1MzAxNzQ5N2QwNmI1ZDA1MGY4ZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NTI2YWZkNzhlMmJiZGM0N2QwODZmNjliOTdhZjYwZTQ5MjAzZDNjNDlhMTAwMDNmNTQxNzEyODlmOTYxZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhOGNhNmQ5MTRkYWVjMjIwOWE4MTc5ZjA4NjUzNDU3OWM1NjhmOTkyZjA3N2RjMWQ3ZmM2MWM0MzcyM2FhOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlMjg5Y2Y5ZGEzNWU3NDA1MWM1ZDU5ZWFhMjJkODBiMjk5ZjM5M2VmOTE2NTNmMGNkY2Y0OTI4NmNmODIyNGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0fa021637d67422aa50d5030be413417",
+      "statement": "The shared helpers read Cargo manifests and turn cargo audit advisories into findings.",
+      "evidence": [
+        {
+          "resource": "repo://active/rust_wasm/cargo.py#L76-L98",
+          "version": "repo-lines-v1:sha256:d2e4645bdfe1a90b526ce7bf8f7e4c3b73ae5506e62774a330a5275a1d686a4c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxZjE3MzUwMGJmZjUzOTUzYmMxNDAzYjFmNjY3OWY5MDA4OGNiZDJkNzcwMjg0MzA3ZWI5ODY2Y2MxZDdkODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMTFjMDU2N2QwYTVmOWU5YjEzNWY2NWNkMjUzNzJkZmQ2Mjg3NzVmN2MxZWQyNTNmOGJhZDQyZGQyZDY2NjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiNDY4YWQwYWJkNWRmODYyMGJiOTRiZGZmZTg1ZjQyMTEwZWNkYThhZjc2NGE0ZDVjM2JhMDZiYWE1Zjc3M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://active/rust_wasm/crates.py#L1-L7",
+          "version": "repo-lines-v1:sha256:cab671ac011873dc342f52d71f8e6b2bce240d88d0fac2bf81e0c7d0a26af8d2:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZmMjc4YjE0MGQ1ZjQ1YTgyOGMwNWIzMTZhODBlM2Q5NzAxMjRkZTkwMzRhYTljY2M5NjUyOWY0NTdjMjkwOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMwM2VjZGQ0YTRkMTBmMTljNzNmZDQyZmQxMjQzN2ZkMzM1NGE4MjY4MTYwNWRhNTI1NWE5N2EzOTA2OGRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTViNmU4NzA2YjQzMDQ3ZjJhNmRiNjdmMTMyNjM4NTk1NjA0ZTY3ZjM2OTY2ODc2Y2UwMTU4ZjAwNTNlNmJkMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9950da29172e4b8e9133a904e7d19223",
+      "statement": "The Sway pack also uses the shared crate and overflow helpers.",
+      "evidence": [
+        {
+          "resource": "repo://cold/sway/checks/unchecked_arithmetic.py#L14-L14",
+          "version": "repo-lines-v1:sha256:e95e3f61502f6a78bb670043eb68f18a0cd8f142fbd896b6d945ac3755f3b316:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk1ZTNmNjE1MDJmNmE3OGJiNjcwMDQzZWI2OGYxOGEwY2Q4ZjE0MmZiZDg5NmI2ZDk0NWFjMzc1NWYzYjMxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk1ZTNmNjE1MDJmNmE3OGJiNjcwMDQzZWI2OGYxOGEwY2Q4ZjE0MmZiZDg5NmI2ZDk0NWFjMzc1NWYzYjMxNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTViNmU4NzA2YjQzMDQ3ZjJhNmRiNjdmMTMyNjM4NTk1NjA0ZTY3ZjM2OTY2ODc2Y2UwMTU4ZjAwNTNlNmJkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWEwODY4ZGY0ZGQ4OWIxZTMwMjYxNzUyMzU0Mjc4NWJjZjM2ZjU0OGJlOTVhODY3ZTQyMzJhYzZiMTI0NWU4MCJ9"
+        },
+        {
+          "resource": "repo://cold/sway/fingerprint.py#L26-L26",
+          "version": "repo-lines-v1:sha256:e2f286f930bfcc0803319301cd62b735ece08fa1874dbd77fa4ce27798dcd3bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTJmMjg2ZjkzMGJmY2MwODAzMzE5MzAxY2Q2MmI3MzVlY2UwOGZhMTg3NGRiZDc3ZmE0Y2UyNzc5OGRjZDNiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTJmMjg2ZjkzMGJmY2MwODAzMzE5MzAxY2Q2MmI3MzVlY2UwOGZhMTg3NGRiZDc3ZmE0Y2UyNzc5OGRjZDNiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjNkZTNlZjY1OWVhZmY1YmQyNDZkNTYwZDZhOWRmMzJiZmQyNGY0ZDJkYWRkNTAwNTk3MDJiYzYyNjAyNzFhNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjVmYTBhZjBhYjA0NzdkNDAxOGYxNDY0MzBkMTIwY2IwOTdmMzdjYzQ0Zjg1YmM1MTg0Y2YwY2E4MzgwZmQwNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc37f4334e7842b895f09f2908f0be4d",
+      "statement": "The Solana fingerprint looks for an Anchor IDL in the usual folders and prefers it to the source for instructions and accounts.",
+      "evidence": [
+        {
+          "resource": "repo://active/solana/fingerprint.py#L22-L36",
+          "version": "repo-lines-v1:sha256:b856ac58ae8780680526d50819dbfa5ae470f160c1f40bda34269cb7c2ae7333:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhOGVhY2RkOTc5N2U5MjE4ZmM5MzNlODVkOTQ3ODk0ZTIwMDNiNTU5MTUwNzJiOWI4NjY3OGQ1NDJmOTRmNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTYwMGE3M2QyZTAyZjM1MmI5MGZlZjFkOGQ2MzgxMWJhNGE4ZWUwYzFiZWFhN2FlNDY1OGYzNmFhMmUxOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwMjU4YzUwYmE1Njg3MmI3ZDVlNjYyMjJiMmYyNjczNjMzMTk3MDExNmRhZGViYjYyODI0ODJiYTJhYTEzMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzNzljMDkyNzVjNmRhYjI3ZjNjY2E4ZjEwN2RlYzM5ZDZmNGUwNmE1Nzg1ODM4YTE0ZGM2NjBhY2QyMjg0MTkifQ"
+        },
+        {
+          "resource": "repo://active/solana/fingerprint.py#L74-L105",
+          "version": "repo-lines-v1:sha256:72e0de21bcdb13b78b7f5d343e7bdac0679f5d1371f622189e116755e548e76c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3OTY0ODU3NGEyMzBmY2NlZGRkZTk5ODVmM2MwNjUwYTIzOTI0M2I3YWRiOWUwZjM1MDdkNzUwYzM5MjdiYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNjkyMTc3MjIzNGVlN2YwM2NkMzg3MDU3YzBjNjQ4OWU2NjQ1MDQ5NjA3ZjBmMjIzNmQ0NTVhNzM4NmNmNDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4NGU2MTExZGZjMWMxNmM2YmI0ODU2MzM5MTA1ODllNzRmZTY1YzlmOTlmNjM0OGRhNmIwYmNlNDQ3Nzk2ZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViM2ExMTNmZjY5MThmMjkxMDk0MWJiZDEwOTUxM2RkM2FhNmZmNzZlNDM4YWQxMzk4NDdkZmYwZDUzNjVhMzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a448df9eec4a4378a6876990fd5391b8",
+      "statement": "For a program without Anchor markers and instructions, the Solana pack recovers only a partial layout.",
+      "evidence": [
+        {
+          "resource": "repo://active/solana/fingerprint.py#L127-L143",
+          "version": "repo-lines-v1:sha256:9f91805757e66625899be184fa4c12901340436e3ed20d2b1e540093d8550050:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxYjMzYzMxMGY1ZWNlNzk5MGUyZjU2MDE1MjcyNTZjOGMwYTIwNGUxMzIyODQ1YTk5NDM5ZDFlOGZlZjQ0MDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyNGNjMTljMTVmMGIyYWE3YzhmN2VkOGM2MGU5YTNhZDhmYmU1MjA2NDUwNDEyNDcxNGRlZTAzOGRmZDJiNmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZWQ4OGYxNTdiMzMxZGNmYWNhM2E4MDQyN2I2MDM2YTRlMTRiNzYxNzZhY2RmZTI2ZDA5NjRkNDYzYWI4ODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0ODA2MGMwOGI3ZTE2NzE3ZWYxYjYxYzdiMjQ3YjhhYzI2ZDg0ZWMwYzhjMzE3MjcxNGI3MTQxNzk4NDkyYTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d63f871cf8a544aeb7f823a9cf083438",
+      "statement": "The CosmWasm, Soroban and ink! scanners read entry points, authorisation and storage in the terms of their platform.",
+      "evidence": [
+        {
+          "resource": "repo://active/cosmwasm/source.py#L1-L24",
+          "version": "repo-lines-v1:sha256:26cfa98ac4089a040cbcf7ae36a551c2ee08fc60946b13ae1c9bb0437accbc66:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0Y2RjYzBlMWFjMzdiYjk4MGUyYTU5ZGMzODBmNmI2ZjM3NDY1NTZkNjFmYmEwNGEwZmQ5MmE5N2M4YjEyMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1YmYwYzNmMjUzMTM2Y2QzNzIxNjlhYmU0YzgzYzE4OWY1YmUzYTliYzk0MjdmMjY0MTBmY2I2Yzk3OTlhZDgifQ"
+        },
+        {
+          "resource": "repo://active/soroban/source.py#L1-L16",
+          "version": "repo-lines-v1:sha256:a12e1551c37d129a65466fd7b6139cdccd377d973b88f43e5c5b887949132c1a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3OTdkYzkyNmQ4MDU0OTVhMmM1MWFkM2E5Y2U5NzI0Yjk5Yjc0MmVkNDcwNDNhNDUxNjZjNjRjOGQ2MTk4ZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzODRiZmRiMmRmMzgwYjY1NTdjYzdhNzFkMTY4OTE0MTViY2NhYTg3Njk5NDA2ZTIzNmY3NTJjNjQxNTM4OWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1MTQ3MGQ1YjdjOTI5MzkyMjRhMTk2YTQzZDA1YWM2YWJiODc1YWUwY2M5MjVhNGRmMWY2Yzg4MzAzMzI0ODkifQ"
+        },
+        {
+          "resource": "repo://cold/ink/source.py#L1-L7",
+          "version": "repo-lines-v1:sha256:317260087d69f04139817340aacab8c4c64404ce948fc08c9c423e0c40c37ad5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTNhNDY3MWQ5MTZhOTRiODEyMDMyN2VjNTU1OGMxN2I4YTU4NmI4MWJjMjBlMjQ5MTBlMWMxM2M3ZDgyZTdjYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMwM2VjZGQ0YTRkMTBmMTljNzNmZDQyZmQxMjQzN2ZkMzM1NGE4MjY4MTYwNWRhNTI1NWE5N2EzOTA2OGRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTViNmU4NzA2YjQzMDQ3ZjJhNmRiNjdmMTMyNjM4NTk1NjA0ZTY3ZjM2OTY2ODc2Y2UwMTU4ZjAwNTNlNmJkMSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-24T00:06:40.682Z"
+  }
+}
