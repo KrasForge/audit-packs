@@ -537,7 +537,7 @@ def register(sub: argparse._SubParsersAction) -> None:
     )
     p_run.add_argument(
         "--skip-tools", action="store_true",
-        help="Keep the pipeline tool-light; do not invoke external toolchains",
+        help="No effect: this command never starts external tools. Use cairo-prove to run snforge",
     )
     p_run.set_defaults(func=_cmd_cairo_run)
 

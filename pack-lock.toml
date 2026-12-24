@@ -3,7 +3,7 @@ pack_bridge_api = "v1"
 
 [packs.cairo]
 tier = "active"
-sha256 = "489a46f1f6a464f3e6739dc862616c02ceeed275b58af1128b377772e3d1024d"
+sha256 = "99cafb9773270ecc4320caaa8680c28d9564dc7b2ae2d2a8e189b74b7eb54886"
 
 [packs.circom]
 tier = "active"
@@ -11,7 +11,7 @@ sha256 = "a1ca487fecefe232faee83413325e7966e56b5524f1d299fc7990b97b7b515ac"
 
 [packs.cosmwasm]
 tier = "active"
-sha256 = "41fab457ef93910e56a2353b8bed09d04f437d52ace5c3c9142b2870bfe03566"
+sha256 = "3d169b65a25cf7213457ea6e541e67bb3b352019b886ab24774544b32a4415cf"
 
 [packs.move]
 tier = "active"
