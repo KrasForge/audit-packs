@@ -544,7 +544,7 @@ def register(sub: argparse._SubParsersAction) -> None:
     )
     p_run.add_argument(
         "--skip-tools", action="store_true",
-        help="Do not invoke external toolchains (e.g. cargo kani) during the run",
+        help="Leave out the Kani harnesses. This command never starts external tools; cosmwasm-kani does",
     )
     p_run.set_defaults(func=_cmd_cw_run)
 
