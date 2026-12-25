@@ -1,0 +1,8 @@
+{
+  "contract": "logos.datalog-check-v1",
+  "name": "pack-eip7702-hooks-v1",
+  "rules": "",
+  "facts": {},
+  "outputs": [],
+  "expected": {}
+}

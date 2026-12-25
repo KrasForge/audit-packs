@@ -1,0 +1,31 @@
+// Declarative EIP-7702, Uniswap v4 Hook, & EIP-1153 rules (pack-eip7702-hooks-v1).
+//
+// Facts extracted from parsed Solidity contracts:
+//   uses_tx_origin_eoa(Fn)
+//   uses_extcodesize_eoa(Fn)
+//   checks_eip7702_prefix(Fn)
+//   delegated_init_fn(Fn)
+//   checks_self_caller(Fn)
+//   delegated_sig_exec(Fn)
+//   binds_nonce(Fn)
+//   binds_chain_domain(Fn)
+//   v4_hook_callback(Fn)
+//   checks_pool_manager(Fn)
+//   tstore_write(Fn, Slot)
+//   tstore_clear(Fn, Slot)
+
+// EIP-7702 invalidates tx.origin == msg.sender and extcodesize == 0 EOA assumptions.
+eip7702_tx_origin_break(Fn) :- uses_tx_origin_eoa(Fn).
+eip7702_extcodesize_break(Fn) :- uses_extcodesize_eoa(Fn), not checks_eip7702_prefix(Fn).
+
+// EIP-7702 delegated EOA initialization must require self-call; signed exec must bind nonce & chain/domain.
+eip7702_unprotected_init(Fn) :- delegated_init_fn(Fn), not checks_self_caller(Fn).
+eip7702_sig_replay(Fn) :- delegated_sig_exec(Fn), not binds_nonce(Fn).
+eip7702_cross_chain_replay(Fn) :- delegated_sig_exec(Fn), not binds_chain_domain(Fn).
+
+// Uniswap v4 external/public hook callbacks & unlockCallback must authenticate PoolManager.
+v4_hook_missing_pm_auth(Fn) :- v4_hook_callback(Fn), not checks_pool_manager(Fn).
+
+// EIP-1153 transient storage slots written in a function must be cleared before returning.
+slot_cleared_anywhere(Slot) :- tstore_clear(_, Slot).
+eip1153_dirty_transient_slot(Fn, Slot) :- tstore_write(Fn, Slot), not tstore_clear(Fn, Slot), not slot_cleared_anywhere(Slot).
