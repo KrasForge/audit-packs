@@ -3,35 +3,35 @@ pack_bridge_api = "v1"
 
 [packs.cairo]
 tier = "active"
-sha256 = "99cafb9773270ecc4320caaa8680c28d9564dc7b2ae2d2a8e189b74b7eb54886"
+sha256 = "9f32b692fe2ebac6bf4c1e4ec13b2c6f0b9ea73545861943f988e6d8d6ec9ba5"
 
 [packs.circom]
 tier = "active"
-sha256 = "a1ca487fecefe232faee83413325e7966e56b5524f1d299fc7990b97b7b515ac"
+sha256 = "7bd81facf40f216afcc01c8217c4e8b1c260276a3951a7863bff8549b81b76d5"
 
 [packs.cosmwasm]
 tier = "active"
-sha256 = "3d169b65a25cf7213457ea6e541e67bb3b352019b886ab24774544b32a4415cf"
+sha256 = "98b00538afe592931960cd0e83f4c664f40e3cef5d9decf841724c5d3a8db6b0"
 
 [packs.move]
 tier = "active"
-sha256 = "f389cff262b98c5e09eaf94124c86e88a1a2fc39481ab0aa970ce0937b2046d4"
+sha256 = "0582570c26523ac26c192e0b7d464d16eb2d3e8b113ee41413769c0cb5b8bb87"
 
 [packs.rust_wasm]
 tier = "active"
-sha256 = "5cf69de77c4324840b50debd2a2414682ffd8133d53d3a1f1a50cfffcf8a474d"
+sha256 = "d24a4cc2149202dc214c89eaa8bd2f6dfee4a9a7b6106fe0362b4d7aaf2b138a"
 
 [packs.solana]
 tier = "active"
-sha256 = "658ed5a3a0019b9818161d2b1eb6d61d070243be75a3f4a430660b470cc175b8"
+sha256 = "4d452a9f54d2b869f2f6f7b408b064fd33fe451a0233a8376daa009af981e1ad"
 
 [packs.soroban]
 tier = "active"
-sha256 = "5fe5bea6ca2d921a55d3a40f7622b4fa1c44eb29c3af3b6264fa3ca309b85aed"
+sha256 = "2de86d86e87a4579cbf8b3ccab0e88ddf15e3c3c212de99cd78522457d88fbc2"
 
 [packs.stylus]
 tier = "active"
-sha256 = "6aa98a3b17fd3607df0869e9c8bfca9ff62bc2782ccfa809a7efa8adadc269a5"
+sha256 = "8f50e536630199011db7c8411bc0b41904fcc134655602264f67665d974eabc6"
 
 [packs.cardano]
 tier = "cold"

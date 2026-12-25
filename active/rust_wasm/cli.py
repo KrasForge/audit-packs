@@ -33,9 +33,16 @@ def _cmd_rust_wasm_fingerprint(args: argparse.Namespace) -> None:
     fp = run_fingerprint(program)
 
     output_dir = args.output_dir or (program / _DEFAULT_OUTPUT_DIR)
-    out_path = (output_dir / RUST_WASM_DIR / "fingerprint.json").resolve()
+    pack_out = (output_dir / RUST_WASM_DIR).resolve()
+    out_path = pack_out / "fingerprint.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(fp, indent=2))
+    if getattr(args, "skeleton", False):
+        from audit_packs.skeleton import emit_pack_skeleton
+
+        skel, sk_md = emit_pack_skeleton(program, pack_out, pack=RUST_WASM_DIR)
+        print(json.dumps({**fp, "skeleton": {"path": str(sk_md), "totals": skel["totals"]}}, indent=2))
+        return
     print(json.dumps(fp, indent=2))
 
 
@@ -427,6 +434,10 @@ def register(sub: argparse._SubParsersAction) -> None:
     p_fp.add_argument(
         "--output-dir", type=Path, default=None,
         help=f"Audit output directory (default: <program>/{_DEFAULT_OUTPUT_DIR})",
+    )
+    p_fp.add_argument(
+        "--skeleton", action="store_true",
+        help="Also emit signature-level skeleton.md under rust_wasm/",
     )
     p_fp.set_defaults(func=_cmd_rust_wasm_fingerprint)
 
