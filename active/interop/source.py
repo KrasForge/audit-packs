@@ -23,8 +23,9 @@ CCIP_MARKER_RE = re.compile(
     r"ccipReceive|_ccipReceive|Any2EVMMessage|sourceChainSelector)\b"
 )
 ARBSYS_MARKER_RE = re.compile(
-    r"\b(?:ArbSys|IArbSys|arbBlockNumber|sequencerUptimeFeed|Arbitrum)\b"
-    r"|0x0{38}64\b|address\s*\(\s*(?:100|0x64)\s*\)"
+    r"\b(?:ArbSys|IArbSys|arbBlockNumber|sequencerUptimeFeed|Arbitrum\w*|ArbGasInfo)\b"
+    r"|0x0{38}64\b|address\s*\(\s*(?:100|0x64)\s*\)",
+    re.IGNORECASE,
 )
 
 
