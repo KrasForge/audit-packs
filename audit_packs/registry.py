@@ -44,6 +44,20 @@ _FORGE_WHEN = PocRunner(
     passed=r"^\[PASS\] {test}\(\)",
     when=("foundry.toml", r"."),
 )
+_CARGO_WHEN = PocRunner(
+    kind="dynamic",
+    argv=("cargo", "test", "{test}"),
+    executed=r"^test (?:[\w:]+::)?{test} \.\.\. ",
+    passed=r"^test (?:[\w:]+::)?{test} \.\.\. ok$",
+    when=("Cargo.toml", r"."),
+)
+_KANI_WHEN = PocRunner(
+    kind="prove",
+    argv=("cargo", "kani", "--harness", "{test}"),
+    executed=r"^Checking harness (?:[\w:]+::)?{test}\.\.\.",
+    passed=r"^Checking harness (?:[\w:]+::)?{test}\.\.\.[\s\S]*?^VERIFICATION:- SUCCESSFUL",
+    when=("Cargo.toml", r"."),
+)
 _PYTEST = PocRunner(
     kind="dynamic",
     argv=("pytest", "-v", "-k", "{test}"),
@@ -93,6 +107,13 @@ interop = _pack("interop", "active", _FORGE)
 eip7702_hooks = _pack("eip7702_hooks", "active", _FORGE)
 agentic_rails = _pack("agentic_rails", "active", _FORGE_WHEN, _PYTEST)
 
+# ADR-0015 Wave C multi-substrate security packs (BASANOS-230, BASANOS-231)
+memory_concurrency = _pack("memory_concurrency", "active", _CARGO_WHEN, _KANI_WHEN, _PYTEST)
+mcp_agentic_rails = _pack("mcp_agentic_rails", "active", _FORGE_WHEN, _PYTEST)
+multitenant_rls_authz = _pack("multitenant_rls_authz", "active", _PYTEST)
+k8s_cilium_zero_trust = _pack("k8s_cilium_zero_trust", "active", _PYTEST)
+supply_chain_hooks = _pack("supply_chain_hooks", "active", _CARGO_WHEN, _PYTEST)
+
 ink = _pack("ink", "cold", *_RUST)
 sway = _pack("sway", "cold", PocRunner(
     kind="dynamic", argv=("forc", "test", "{test}"),
@@ -111,5 +132,7 @@ ton = _pack("ton", "cold", PocRunner(
 ALL: tuple[PackDescriptor, ...] = (
     solana, cairo, move, circom, cosmwasm, soroban, stylus, rust_wasm,
     interop, eip7702_hooks, agentic_rails,
+    memory_concurrency, mcp_agentic_rails, multitenant_rls_authz,
+    k8s_cilium_zero_trust, supply_chain_hooks,
     ton, sway, ink, cardano,
 )

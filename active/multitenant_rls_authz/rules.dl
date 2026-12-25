@@ -1,0 +1,22 @@
+// Declarative multi-tenant RLS & authz rules (pack-multitenant-rls-authz-v1 / logos.datalog-check-v1).
+//
+// Facts extracted from SQL, Python/FastAPI, Java/Spring, TS/JS, and Rust repositories:
+//   multitenant_query(Site)
+//   has_tenant_filter(Site)
+//   object_endpoint(Ep)
+//   checks_object_owner_or_tenant(Ep)
+//   multitenant_table(Tbl)
+//   table_rls_enabled(Tbl)
+//   rls_bypass_site(Site)
+
+// Multi-tenant queries or repository methods missing tenant/owner filter predicate.
+missing_tenant_filter(Site) :- multitenant_query(Site), not has_tenant_filter(Site).
+
+// Direct object-ID HTTP/API endpoints missing owner/tenant authorization check (IDOR).
+idor_unchecked_endpoint(Ep) :- object_endpoint(Ep), not checks_object_owner_or_tenant(Ep).
+
+// Multi-tenant tables without PostgreSQL ENABLE ROW LEVEL SECURITY.
+unprotected_rls_table(Tbl) :- multitenant_table(Tbl), not table_rls_enabled(Tbl).
+
+// Explicit RLS bypasses (BYPASSRLS, USING (true), row_security=off, unscoped()).
+explicit_rls_bypass(Site) :- rls_bypass_site(Site).

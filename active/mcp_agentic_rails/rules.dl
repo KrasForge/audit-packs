@@ -1,0 +1,29 @@
+// Declarative MCP & agentic rails v2 security rules (pack-mcp-agentic-rails-v2 / logos.datalog-check-v1).
+//
+// Facts extracted from MCP servers and agent tool handlers (Python, TS/JS, JSON, Solidity):
+//   mcp_tool_def(Tool)
+//   has_poison_payload(Tool)
+//   dynamic_untrusted_desc(Tool)
+//   mcp_tool_handler(Fn)
+//   reads_external_data(Fn)
+//   enforces_2kib_spill_cap(Fn)
+//   wraps_untrusted_envelope(Fn)
+//   privileged_tool_sink(Fn)
+//   enforces_authz_scope(Fn)
+//   http_fetch_sink(Fn)
+//   enforces_ssrf_guard(Fn)
+//   fs_path_sink(Fn)
+//   enforces_path_containment(Fn)
+
+// MCP tool poisoning and > 2 KiB spill / indirect prompt-injection leaks.
+mcp_poisoned_tool(Tool) :- mcp_tool_def(Tool), has_poison_payload(Tool).
+mcp_rugpull_dynamic_desc(Tool) :- mcp_tool_def(Tool), dynamic_untrusted_desc(Tool).
+mcp_spill_overflow_leak(Fn) :- mcp_tool_handler(Fn), reads_external_data(Fn), not enforces_2kib_spill_cap(Fn).
+mcp_unwrapped_injection_leak(Fn) :- mcp_tool_handler(Fn), reads_external_data(Fn), not wraps_untrusted_envelope(Fn).
+
+// OWASP LLM03 confused-deputy / excessive-agency tool execution.
+llm03_confused_deputy(Fn) :- mcp_tool_handler(Fn), privileged_tool_sink(Fn), not enforces_authz_scope(Fn).
+
+// Unrestricted SSRF & path traversal in MCP tool handlers.
+mcp_ssrf_violation(Fn) :- mcp_tool_handler(Fn), http_fetch_sink(Fn), not enforces_ssrf_guard(Fn).
+mcp_path_traversal_violation(Fn) :- mcp_tool_handler(Fn), fs_path_sink(Fn), not enforces_path_containment(Fn).

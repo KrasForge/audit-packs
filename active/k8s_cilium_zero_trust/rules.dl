@@ -1,0 +1,28 @@
+// Declarative Kubernetes & Cilium zero-trust rules (pack-k8s-cilium-zero-trust-v1 / logos.datalog-check-v1).
+//
+// Facts extracted from Kubernetes/Cilium YAML, JSON, and Dockerfiles:
+//   k8s_workload(Workload)
+//   cilium_egress_policy(Policy)
+//   policy_has_egress_selector(Policy)
+//   policy_has_wildcard_egress(Policy)
+//   workload_covered_by_egress_policy(Workload)
+//   k8s_container_spec(Spec)
+//   has_privileged_or_hostpath(Spec)
+//   k8s_image_ref(Img)
+//   image_is_pinned(Img)
+//   k8s_rbac_obj(Obj)
+//   has_wildcard_rbac(Obj)
+
+// Cilium/NetworkPolicy missing explicit egress selector or allowing wildcard egress.
+cilium_policy_missing_egress(P) :- cilium_egress_policy(P), not policy_has_egress_selector(P).
+cilium_policy_wildcard_egress(P) :- cilium_egress_policy(P), policy_has_wildcard_egress(P).
+workload_without_egress_policy(W) :- k8s_workload(W), not workload_covered_by_egress_policy(W).
+
+// Privileged container or hostPath mount.
+privileged_or_hostpath_violation(S) :- k8s_container_spec(S), has_privileged_or_hostpath(S).
+
+// Unpinned :latest or untagged container image.
+unpinned_image_violation(I) :- k8s_image_ref(I), not image_is_pinned(I).
+
+// Wildcard RBAC grant.
+wildcard_rbac_violation(R) :- k8s_rbac_obj(R), has_wildcard_rbac(R).
