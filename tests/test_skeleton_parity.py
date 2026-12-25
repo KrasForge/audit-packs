@@ -393,6 +393,134 @@ contract IdentityRegistry {
             "agentURIs[agentId] = uri;",
         ],
     },
+    "memory_concurrency": {
+        "cmd": "memory-concurrency-fingerprint",
+        "rel_path": "src/wal.rs",
+        "noise_rel": "target/wal.rs",
+        "source": '''use std::fs::File;
+use std::io::Write;
+
+pub struct CheckpointLog {
+    pub epoch: u64,
+}
+
+impl CheckpointLog {
+    pub fn commit(&mut self, file: &mut File, data: &[u8]) -> std::io::Result<()> {
+        file.write_all(data)?;
+        file.sync_all()?;
+        self.epoch += 1;
+        Ok(())
+    }
+}
+''',
+        "must_keep": [
+            "pub struct CheckpointLog {",
+            "pub fn commit(&mut self, file: &mut File, data: &[u8]) -> std::io::Result<()> { /* 4 lines */ }",
+        ],
+        "must_elide": [
+            "file.write_all(data)?;",
+            "self.epoch += 1;",
+        ],
+    },
+    "mcp_agentic_rails": {
+        "cmd": "mcp-agentic-rails-fingerprint",
+        "rel_path": "src/ToolGate.sol",
+        "noise_rel": "test/ToolGate.t.sol",
+        "source": '''// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+contract McpToolGate {
+    mapping(bytes32 => bool) public allowedScopes;
+
+    function executeTool(bytes32 scope, uint256 maxBytes) external view returns (bool) {
+        require(allowedScopes[scope], "denied");
+        require(maxBytes <= 2048, "spill overflow");
+        return true;
+    }
+}
+''',
+        "must_keep": [
+            "contract McpToolGate {",
+            "function executeTool(bytes32 scope, uint256 maxBytes) external view returns (bool) { /* 3 lines */ }",
+        ],
+        "must_elide": [
+            'require(allowedScopes[scope], "denied");',
+            'require(maxBytes <= 2048, "spill overflow");',
+        ],
+    },
+    "multitenant_rls_authz": {
+        "cmd": "multitenant-rls-authz-fingerprint",
+        "rel_path": "src/repo.rs",
+        "noise_rel": "tests/repo_test.rs",
+        "source": '''pub struct TenantRepo {
+    pub tenant_id: u64,
+}
+
+impl TenantRepo {
+    pub fn fetch_record(&self, id: u64) -> Option<u64> {
+        let scoped = self.tenant_id;
+        let combined = scoped + id;
+        Some(combined)
+    }
+}
+''',
+        "must_keep": [
+            "pub struct TenantRepo {",
+            "pub fn fetch_record(&self, id: u64) -> Option<u64> { /* 3 lines */ }",
+        ],
+        "must_elide": [
+            "let scoped = self.tenant_id;",
+            "Some(combined)",
+        ],
+    },
+    "k8s_cilium_zero_trust": {
+        "cmd": "k8s-cilium-zero-trust-fingerprint",
+        "rel_path": "src/policy.rs",
+        "noise_rel": "target/policy.rs",
+        "source": '''pub struct EgressPolicy {
+    pub port: u16,
+}
+
+impl EgressPolicy {
+    pub fn allow_fqdn(&self, host: &str) -> bool {
+        let non_empty = !host.is_empty();
+        let valid_port = self.port == 443;
+        non_empty && valid_port
+    }
+}
+''',
+        "must_keep": [
+            "pub struct EgressPolicy {",
+            "pub fn allow_fqdn(&self, host: &str) -> bool { /* 3 lines */ }",
+        ],
+        "must_elide": [
+            "let non_empty = !host.is_empty();",
+            "non_empty && valid_port",
+        ],
+    },
+    "supply_chain_hooks": {
+        "cmd": "supply-chain-hooks-fingerprint",
+        "rel_path": "src/hook.rs",
+        "noise_rel": "target/hook.rs",
+        "source": '''pub struct BuildManifest {
+    pub version: u32,
+}
+
+pub fn rerun_if_changed(path: &str) -> usize {
+    let prefix = "cargo:rerun-if-changed=";
+    let total = prefix.len() + path.len();
+    total
+}
+''',
+        "must_keep": [
+            "pub struct BuildManifest {",
+            "pub fn rerun_if_changed(path: &str) -> usize { /* 3 lines */ }",
+        ],
+        "must_elide": [
+            'let prefix = "cargo:rerun-if-changed=";',
+            "let total = prefix.len() + path.len();",
+        ],
+    },
 }
 
 

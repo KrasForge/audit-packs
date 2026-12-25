@@ -1,0 +1,27 @@
+// Declarative supply-chain build-hook rules (pack-supply-chain-hooks-v2 / logos.datalog-check-v1).
+//
+// Facts extracted from Rust build.rs/proc-macros, Python setup.py, and npm lifecycle hooks:
+//   rust_build_hook(Unit)
+//   python_setup_hook(Unit)
+//   npm_lifecycle_hook(Unit)
+//   has_outbound_net_or_shell(Unit)
+//   has_obfuscated_payload(Unit)
+//   reads_proc_environ_or_creds(Unit)
+
+// Rust build.rs or proc-macro attempting outbound socket/shell or obfuscated payload execution.
+rust_build_hook_exfil(U) :- rust_build_hook(U), has_outbound_net_or_shell(U).
+rust_build_hook_obfuscated(U) :- rust_build_hook(U), has_obfuscated_payload(U).
+
+// Python setup.py attempting outbound socket/shell or obfuscated payload execution.
+python_setup_hook_exfil(U) :- python_setup_hook(U), has_outbound_net_or_shell(U).
+python_setup_hook_obfuscated(U) :- python_setup_hook(U), has_obfuscated_payload(U).
+
+// npm preinstall/install/postinstall hook attempting outbound network/shell or obfuscated execution.
+npm_lifecycle_hook_exfil(U) :- npm_lifecycle_hook(U), has_outbound_net_or_shell(U).
+npm_lifecycle_hook_obfuscated(U) :- npm_lifecycle_hook(U), has_obfuscated_payload(U).
+
+// Cross-ecosystem UNK_DeadDrop /proc/self/environ or credential harvest in any build/install hook.
+build_hook(U) :- rust_build_hook(U).
+build_hook(U) :- python_setup_hook(U).
+build_hook(U) :- npm_lifecycle_hook(U).
+proc_environ_credential_harvest(U) :- build_hook(U), reads_proc_environ_or_creds(U).

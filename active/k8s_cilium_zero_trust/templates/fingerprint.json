@@ -1,0 +1,10 @@
+{
+  "packId": "pack-k8s-cilium-zero-trust-v1",
+  "protocol": "",
+  "surfacesDetected": [],
+  "isInfraPolicy": false,
+  "fileCount": 0,
+  "manifestCount": 0,
+  "kinds": [],
+  "notes": ""
+}

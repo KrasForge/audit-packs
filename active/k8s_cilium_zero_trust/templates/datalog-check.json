@@ -1,0 +1,8 @@
+{
+  "contract": "logos.datalog-check-v1",
+  "name": "pack-k8s-cilium-zero-trust-v1",
+  "rules": "",
+  "facts": {},
+  "outputs": [],
+  "expected": {}
+}

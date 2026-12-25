@@ -1,0 +1,10 @@
+{
+  "packId": "pack-multitenant-rls-authz-v1",
+  "protocol": "",
+  "surfacesDetected": [],
+  "isMultitenantApp": false,
+  "fileCount": 0,
+  "querySiteCount": 0,
+  "endpointCount": 0,
+  "notes": ""
+}

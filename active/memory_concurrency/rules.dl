@@ -1,0 +1,29 @@
+// Declarative memory & concurrency security rules (pack-memory-concurrency-v1 / logos.datalog-check-v1).
+//
+// Facts extracted from Rust, C/C++, and Go native systems code:
+//   durable_write_fn(Fn)
+//   has_flush_barrier(Fn)
+//   toctou_candidate_fn(Fn)
+//   has_atomic_fd_guard(Fn)
+//   lock_order_edge(LockA, LockB)
+//   same_lock(LockA, LockA)
+//   unsafe_ffi_fn(Fn)
+//   ffi_can_panic(Fn)
+//   has_catch_unwind(Fn)
+//   raw_ptr_sink(Fn)
+//   checks_ptr_bounds(Fn)
+
+// Durable WAL/checkpoint/snapshot writes without an explicit OS sync barrier (Laplace #301).
+missing_flush_barrier(Fn) :- durable_write_fn(Fn), not has_flush_barrier(Fn).
+
+// Filesystem or lock-gap TOCTOU without atomic/fd-pinned creation or re-check.
+toctou_race_fn(Fn) :- toctou_candidate_fn(Fn), not has_atomic_fd_guard(Fn).
+
+// Transitive AB-BA lock-order cycle detection.
+lock_before(A, B) :- lock_order_edge(A, B).
+lock_before(A, C) :- lock_before(A, B), lock_order_edge(B, C).
+lock_order_inversion(A, B) :- lock_before(A, B), lock_before(B, A), not same_lock(A, B).
+
+// Unsafe memory / FFI boundary violations.
+ffi_panic_ub(Fn) :- unsafe_ffi_fn(Fn), ffi_can_panic(Fn), not has_catch_unwind(Fn).
+unchecked_raw_ptr_ffi(Fn) :- raw_ptr_sink(Fn), not checks_ptr_bounds(Fn).

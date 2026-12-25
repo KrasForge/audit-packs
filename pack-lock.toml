@@ -25,9 +25,25 @@ sha256 = "8bc7bfb80c46f8e755410fa5e4984df1e0dc3ae14c5fe1679c873d0b302fc89e"
 tier = "active"
 sha256 = "ce623e0abf9c9b0c18f784318b1770150deae64e90ccda86b34c9c85b60a95e2"
 
+[packs.k8s_cilium_zero_trust]
+tier = "active"
+sha256 = "dee3ba2daaa93bab3194f29640cb879539d2df92bd6a4da5957ca3c346636eba"
+
+[packs.mcp_agentic_rails]
+tier = "active"
+sha256 = "cdf6c6693fbca656f147fded4453c28b7f590c2ed8f94fbd37336d572e931a39"
+
+[packs.memory_concurrency]
+tier = "active"
+sha256 = "2e85d40c078b38257250d509f39f62cff07a970ab851006eebd371a6bc1221de"
+
 [packs.move]
 tier = "active"
 sha256 = "0582570c26523ac26c192e0b7d464d16eb2d3e8b113ee41413769c0cb5b8bb87"
+
+[packs.multitenant_rls_authz]
+tier = "active"
+sha256 = "c983038ed7196b3cf2f4024903b9c6905db8a3b813328ffba2acdfda0a4fc79a"
 
 [packs.rust_wasm]
 tier = "active"
@@ -44,6 +60,10 @@ sha256 = "2de86d86e87a4579cbf8b3ccab0e88ddf15e3c3c212de99cd78522457d88fbc2"
 [packs.stylus]
 tier = "active"
 sha256 = "8f50e536630199011db7c8411bc0b41904fcc134655602264f67665d974eabc6"
+
+[packs.supply_chain_hooks]
+tier = "active"
+sha256 = "ef04539d1ae14b962056a01e6b33c23dfe85351a7df9f26297b4b34fa707bb2c"
 
 [packs.cardano]
 tier = "cold"

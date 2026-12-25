@@ -1,0 +1,8 @@
+{
+  "contract": "logos.datalog-check-v1",
+  "name": "pack-multitenant-rls-authz-v1",
+  "rules": "",
+  "facts": {},
+  "outputs": [],
+  "expected": {}
+}
