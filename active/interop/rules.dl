@@ -1,0 +1,39 @@
+// Declarative interop security rules (pack-interop-v1 / logos.datalog-check-v1).
+//
+// Facts extracted from parsed Solidity contracts:
+//   lz_compose_fn(Fn)
+//   checks_lz_endpoint(Fn)
+//   checks_lz_compose_from(Fn)
+//   lz_ordered_receive(Fn)
+//   external_call_in(Fn)
+//   has_nonblocking_catch(Fn)
+//   wormhole_bridge_fn(Fn)
+//   normalizes_dust(Fn)
+//   ccip_receive_fn(Fn)
+//   checks_ccip_router(Fn)
+//   checks_ccip_source_chain(Fn)
+//   checks_ccip_sender(Fn)
+//   arbsys_l2_fn(Fn)
+//   uses_l1_block_number(Fn)
+//   uses_arbsys_block(Fn)
+//   reads_oracle(Fn)
+//   checks_sequencer_uptime(Fn)
+
+// LayerZero V2 lzCompose must verify both msg.sender == endpoint and _from == trusted OApp.
+lz_compose_missing_endpoint(Fn) :- lz_compose_fn(Fn), not checks_lz_endpoint(Fn).
+lz_compose_missing_sender(Fn) :- lz_compose_fn(Fn), not checks_lz_compose_from(Fn).
+
+// LayerZero V2 ordered _lzReceive must isolate external calls so a revert cannot brick the queue.
+lz_ordered_revert_grief(Fn) :- lz_ordered_receive(Fn), external_call_in(Fn), not has_nonblocking_catch(Fn).
+
+// Wormhole bridge / NTT transfers must normalize decimal dust before accounting/transfer.
+wormhole_dust_unnormalized(Fn) :- wormhole_bridge_fn(Fn), not normalizes_dust(Fn).
+
+// Chainlink CCIP receivers must verify router, sourceChainSelector, and decoded sender.
+ccip_missing_router_auth(Fn) :- ccip_receive_fn(Fn), not checks_ccip_router(Fn).
+ccip_missing_source_auth(Fn) :- ccip_receive_fn(Fn), not checks_ccip_source_chain(Fn).
+ccip_missing_sender_auth(Fn) :- ccip_receive_fn(Fn), not checks_ccip_sender(Fn).
+
+// Arbitrum L2 contracts should use ArbSys.arbBlockNumber() and verify sequencer uptime for oracles.
+arbsys_l1_block_misuse(Fn) :- arbsys_l2_fn(Fn), uses_l1_block_number(Fn), not uses_arbsys_block(Fn).
+arbsys_missing_sequencer_check(Fn) :- arbsys_l2_fn(Fn), reads_oracle(Fn), not checks_sequencer_uptime(Fn).

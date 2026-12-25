@@ -1,0 +1,35 @@
+// Declarative agentic rails security rules (pack-agentic-rails-v1 / logos.datalog-check-v1).
+//
+// Facts extracted from ERC-8004 Solidity registries, x402 payment handlers, and MCP servers:
+//   erc8004_uri_mutator(Fn)
+//   erc8004_uri_updater(Fn)
+//   checks_agent_owner(Fn)
+//   checks_domain_proof(Fn)
+//   x402_settlement_fn(Fn)
+//   consumes_payment_nonce(Fn)
+//   enforces_payment_deadline(Fn)
+//   settles_before_serve(Fn)
+//   uses_unlimited_allowance(Fn)
+//   mcp_tool_def(Tool)
+//   has_poison_payload(Tool)
+//   dynamic_untrusted_desc(Tool)
+//   mcp_tool_handler(Fn)
+//   reads_unbounded_source(Fn)
+//   caps_output_size(Fn)
+
+// ERC-8004 registry URI updates require agent owner auth; all URI mutations require domain/hash proof.
+erc8004_unauthed_uri_update(Fn) :- erc8004_uri_updater(Fn), not checks_agent_owner(Fn).
+erc8004_unverified_domain_uri(Fn) :- erc8004_uri_mutator(Fn), not checks_domain_proof(Fn).
+
+// x402 payment settlement must consume nonce, check deadline, settle before serving, and avoid max allowance.
+x402_replay_missing_nonce(Fn) :- x402_settlement_fn(Fn), not consumes_payment_nonce(Fn).
+x402_missing_deadline(Fn) :- x402_settlement_fn(Fn), not enforces_payment_deadline(Fn).
+x402_unsettled_fulfillment(Fn) :- x402_settlement_fn(Fn), not settles_before_serve(Fn).
+x402_unlimited_allowance_race(Fn) :- x402_settlement_fn(Fn), uses_unlimited_allowance(Fn).
+
+// MCP tool definitions must not contain prompt-injection directives or untrusted dynamic descriptions.
+mcp_poisoned_tool(Tool) :- mcp_tool_def(Tool), has_poison_payload(Tool).
+mcp_rugpull_dynamic_desc(Tool) :- mcp_tool_def(Tool), dynamic_untrusted_desc(Tool).
+
+// MCP tool handlers reading external/unbounded sources must cap or spill output size.
+mcp_unbounded_tool_output(Fn) :- mcp_tool_handler(Fn), reads_unbounded_source(Fn), not caps_output_size(Fn).

@@ -11,7 +11,7 @@ appears.
 from __future__ import annotations
 
 import pytest
-from audit_core.phases.p3_automated_triage.circom_scan import (
+from audit_packs.circom.scan import (
     fold_into_static_analysis,
     scan_findings,
     scan_repo,
@@ -430,74 +430,12 @@ def test_scan_repo_on_a_tree_with_no_circuit_is_empty(tmp_path) -> None:
     assert scan_repo(tmp_path) == []
 
 
-# ── scan_all: the circuit pass sees circuits, the Solidity passes do not ─────
+# ── pack-owned circom-scan stays isolated from EVM scan_all (#3964) ─────────
 
-def test_scan_all_routes_circuit_rows_only_to_the_circuit_pass() -> None:
-    from audit_core.phases.p3_automated_triage.scan_all import (
-        registered_tools,
-        run_findings,
-    )
+def test_evm_scan_all_does_not_include_pack_circom_scan() -> None:
+    from audit_core.phases.p3_automated_triage.scan_all import registered_tools
 
-    assert "circom-scan" in registered_tools()
-    bad = GOLDEN["circom-assert-not-constraint"]["bad"]
-    results = dict(run_findings([("c.circom", bad)]))
-    assert [f.detector for f in results["circom-scan"]] == [
-        "circom-assert-not-constraint"]
-    leaked = sorted(t for t, fs in results.items()
-                    if t != "circom-scan" and fs)
-    assert not leaked, f"Solidity passes read a circuit: {leaked}"
-
-
-def test_scan_all_scan_repo_folds_circuits_in(tmp_path) -> None:
-    from audit_core.phases.p3_automated_triage.scan_all import (
-        fold_into_static_analysis as fold_all,
-    )
-    from audit_core.phases.p3_automated_triage.scan_all import scan_repo as scan_all
-
-    (tmp_path / "circuits").mkdir()
-    (tmp_path / "circuits" / "main.circom").write_text(
-        GOLDEN["circom-public-signal-unconstrained"]["bad"])
-    data = fold_all(None, scan_all(tmp_path), tmp_path)
-    [row] = [r for r in data["runs"] if r["tool"] == "circom-scan"]
-    assert [f["detector"] for f in row["findings"]] == [
-        "circom-public-signal-unconstrained"]
-    assert row["analysedTargets"] == 1
-    assert row["status"] == "ok"
-
-
-def test_a_target_with_no_circuit_records_a_skip_not_a_clean_run(tmp_path) -> None:
-    from audit_core.phases.p3_automated_triage._sa_merge import (
-        NO_CIRCUIT_REASON,
-        annotate_source_coverage,
-    )
-
-    (tmp_path / "src").mkdir()
-    (tmp_path / "src" / "C.sol").write_text("contract C {}")
-    runs = annotate_source_coverage(
-        [{"tool": "circom-scan", "status": "ok", "findings": []},
-         {"tool": "oracle-scan", "status": "ok", "findings": []}], tmp_path)
-    by_tool = {r["tool"]: r for r in runs}
-    assert by_tool["circom-scan"]["status"] == "skipped"
-    assert by_tool["circom-scan"]["skippedReason"] == NO_CIRCUIT_REASON
-    assert by_tool["circom-scan"]["analysedTargets"] == 0
-    # The Solidity pass keeps counting Solidity.
-    assert by_tool["oracle-scan"]["status"] == "ok"
-    assert by_tool["oracle-scan"]["analysedTargets"] == 1
-
-
-def test_a_circuit_only_target_is_not_stamped_as_missing_solidity(tmp_path) -> None:
-    from audit_core.phases.p3_automated_triage._sa_merge import (
-        annotate_source_coverage,
-    )
-
-    (tmp_path / "circuits").mkdir()
-    (tmp_path / "circuits" / "a.circom").write_text(GOLDEN[
-        "circom-unconstrained-assignment"]["good"])
-    [run] = annotate_source_coverage(
-        [{"tool": "circom-scan", "status": "ok", "findings": []}], tmp_path)
-    assert run["status"] == "ok"
-    assert run["analysedTargets"] == 1
-    assert "Solidity" not in str(run.get("coverageLimitation") or "")
+    assert "circom-scan" not in registered_tools()
 
 
 # ── one shape vocabulary, shared with the pack (#3706) ──────────────────────
@@ -545,25 +483,11 @@ def test_the_p2_attack_tree_leaf_names_the_detector() -> None:
     assert "circom_scan" in leaf.description
 
 
-def test_cli_subcommand_writes_static_analysis(tmp_path) -> None:
-    import json
-
-    from audit_core.cli import build_parser
-
+def test_fold_into_static_analysis_writes_circom_scan_row(tmp_path) -> None:
     (tmp_path / "circuits").mkdir()
     (tmp_path / "circuits" / "main.circom").write_text(
         GOLDEN["circom-unconstrained-division"]["bad"])
-    out = tmp_path / "out"
-    args = build_parser(include_packs=False).parse_args(
-        ["circom-scan", str(tmp_path), "--output-dir", str(out)])
-    args.func(args)
-    data = json.loads((out / "p3_automated_triage" / "static-analysis.json").read_text())
+    data = fold_into_static_analysis(None, scan_repo(tmp_path))
     [row] = [r for r in data["runs"] if r["tool"] == "circom-scan"]
     assert [f["detector"] for f in row["findings"]] == ["circom-unconstrained-division"]
-    assert row["analysedTargets"] == 1
-
-
-def test_mcp_tool_is_registered_in_the_crypto_scan_group() -> None:
-    from audit_core.mcp_phases import group_for
-
-    assert group_for("circom_scan", "Phase 3.1.75: Circom") == "p3-scan:crypto"
+    assert row["status"] == "ok"

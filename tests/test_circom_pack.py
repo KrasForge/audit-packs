@@ -241,7 +241,7 @@ class TestCircomspectAdapter:
         from audit_packs.circom.integrations.circomspect import run_circomspect
 
         with patch(
-            "audit_core.phases.p3_automated_triage.circomspect_analysis"
+            "audit_packs.circom.integrations.circomspect_runner"
             ".run_circomspect_analysis",
             return_value=self._fake_run([
                 {"detector": "CA01", "severity": "High", "file": "a.circom",
@@ -265,7 +265,7 @@ class TestCircomspectAdapter:
         from audit_packs.circom.integrations.circomspect import run_circomspect
 
         with patch(
-            "audit_core.phases.p3_automated_triage.circomspect_analysis"
+            "audit_packs.circom.integrations.circomspect_runner"
             ".run_circomspect_analysis",
             return_value=self._fake_run([], limitation="could not fully analyse"),
         ):
@@ -276,7 +276,7 @@ class TestCircomspectAdapter:
         from audit_packs.circom.integrations.circomspect import run_circomspect
 
         with patch(
-            "audit_core.phases.p3_automated_triage.circomspect_analysis"
+            "audit_packs.circom.integrations.circomspect_runner"
             ".run_circomspect_analysis",
             return_value=self._fake_run(
                 [], status="skipped", reason="circomspect not found on PATH"),

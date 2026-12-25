@@ -31,6 +31,26 @@ _RUST = (_CARGO, _KANI)
 
 _MOVE_LINE = r"^\[ *{status} *\] +(?:[\w:]+::)?{{test}}\b"
 
+_FORGE = PocRunner(
+    kind="dynamic",
+    argv=("forge", "test", "--match-test", "^{test}$", "-vv"),
+    executed=r"^\[(?:PASS|FAIL)[^\]]*\] {test}\(\)",
+    passed=r"^\[PASS\] {test}\(\)",
+)
+_FORGE_WHEN = PocRunner(
+    kind="dynamic",
+    argv=("forge", "test", "--match-test", "^{test}$", "-vv"),
+    executed=r"^\[(?:PASS|FAIL)[^\]]*\] {test}\(\)",
+    passed=r"^\[PASS\] {test}\(\)",
+    when=("foundry.toml", r"."),
+)
+_PYTEST = PocRunner(
+    kind="dynamic",
+    argv=("pytest", "-v", "-k", "{test}"),
+    executed=r"::{test}\b.*\b(?:PASSED|FAILED)\b",
+    passed=r"::{test}\b.*\bPASSED\b",
+)
+
 
 def _move(binary: str, argv: tuple[str, ...], when: str) -> PocRunner:
     return PocRunner(
@@ -68,6 +88,11 @@ circom = _pack("circom", "active", PocRunner(
     executed=r"^(?:not )?ok \d+ .*\b{test}$",
     passed=r"^ok \d+ .*\b{test}$"))
 
+# High-signal 2026 Basanos security packs (BASANOS-103)
+interop = _pack("interop", "active", _FORGE)
+eip7702_hooks = _pack("eip7702_hooks", "active", _FORGE)
+agentic_rails = _pack("agentic_rails", "active", _FORGE_WHEN, _PYTEST)
+
 ink = _pack("ink", "cold", *_RUST)
 sway = _pack("sway", "cold", PocRunner(
     kind="dynamic", argv=("forc", "test", "{test}"),
@@ -85,5 +110,6 @@ ton = _pack("ton", "cold", PocRunner(
 
 ALL: tuple[PackDescriptor, ...] = (
     solana, cairo, move, circom, cosmwasm, soroban, stylus, rust_wasm,
+    interop, eip7702_hooks, agentic_rails,
     ton, sway, ink, cardano,
 )

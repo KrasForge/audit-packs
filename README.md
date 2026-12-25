@@ -4,7 +4,7 @@ Non-EVM ecosystem packs for [audit-core](https://github.com/KrasForge/audit-core
 
 | Tier | Packs | Meaning |
 | --- | --- | --- |
-| `active/` | solana, cairo, move, circom, cosmwasm, soroban, stylus, rust_wasm | Maintained: detectors and runners track their toolchains |
+| `active/` | solana, cairo, move, circom, cosmwasm, soroban, stylus, rust_wasm, interop, eip7702_hooks, agentic_rails | Maintained: detectors and runners track their toolchains |
 | `cold/` | ton, sway, ink, cardano | Kept importable and tested, not extended |
 
 ## Install
