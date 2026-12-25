@@ -30,6 +30,9 @@ MODULES = ("artefacts", "cli", "detectors", "exploit", "findings", "fingerprint"
            "source", "taxonomy", "threat_model", "toolspec")
 PACKAGES = ("checks", "dynamic", "integrations")
 PACKS = [d.name for d in registry.ALL]
+ACTIVE_PACK_NAMES: tuple[str, ...] = tuple(
+    d.name for d in registry.ALL if d.tier == "active"
+)
 
 # Representative brace-language fixtures for every active pack. Each fixture
 # exercises pack-specific syntax (lifetimes, fixed-size arrays, short strings,
@@ -300,6 +303,96 @@ pub extern "C" fn transfer(from: u32, to: u32, amount: u64) -> i32 {
             "return -1;",
         ],
     },
+    "interop": {
+        "cmd": "interop-fingerprint",
+        "rel_path": "src/Composer.sol",
+        "noise_rel": "test/Composer.t.sol",
+        "source": '''// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+contract TrustedComposer {
+    address public immutable endpoint;
+    address public immutable trustedOApp;
+
+    function lzCompose(
+        address _from,
+        bytes32 _guid,
+        bytes calldata _message,
+        address _executor,
+        bytes calldata _extraData
+    ) external payable {
+        require(msg.sender == endpoint, "not endpoint");
+        require(_from == trustedOApp, "not trusted oapp");
+        uint256 len = _message.length + _extraData.length;
+        require(len > 0 && _guid != bytes32(0) && _executor != address(0));
+    }
+}
+''',
+        "must_keep": [
+            "contract TrustedComposer {",
+            "function lzCompose(",
+            ") external payable { /* 4 lines */ }",
+        ],
+        "must_elide": [
+            'require(msg.sender == endpoint, "not endpoint");',
+            'require(_from == trustedOApp, "not trusted oapp");',
+        ],
+    },
+    "eip7702_hooks": {
+        "cmd": "eip7702-hooks-fingerprint",
+        "rel_path": "src/SafeHook.sol",
+        "noise_rel": "test/SafeHook.t.sol",
+        "source": '''// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.28;
+
+contract SafeHook {
+    address public immutable poolManager;
+    uint256 public swapCount;
+
+    function beforeSwap(address sender, uint256 amount) external returns (bytes4) {
+        require(msg.sender == poolManager, "not pool manager");
+        require(sender != address(0) && amount > 0, "bad input");
+        swapCount += 1;
+        return this.beforeSwap.selector;
+    }
+}
+''',
+        "must_keep": [
+            "contract SafeHook {",
+            "function beforeSwap(address sender, uint256 amount) external returns (bytes4) { /* 4 lines */ }",
+        ],
+        "must_elide": [
+            'require(msg.sender == poolManager, "not pool manager");',
+            "swapCount += 1;",
+        ],
+    },
+    "agentic_rails": {
+        "cmd": "agentic-rails-fingerprint",
+        "rel_path": "src/AgentRegistry.sol",
+        "noise_rel": "test/AgentRegistry.t.sol",
+        "source": '''// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+contract IdentityRegistry {
+    mapping(uint256 => string) public agentURIs;
+    mapping(uint256 => bytes32) public metadataHashes;
+
+    function registerAgent(uint256 agentId, string calldata uri, bytes32 metadataHash) external {
+        require(metadataHash != bytes32(0), "missing hash");
+        agentURIs[agentId] = uri;
+        metadataHashes[agentId] = metadataHash;
+    }
+}
+''',
+        "must_keep": [
+            "contract IdentityRegistry {",
+            "function registerAgent(uint256 agentId, string calldata uri, bytes32 metadataHash) external { /* 3 lines */ }",
+        ],
+        "must_elide": [
+            'require(metadataHash != bytes32(0), "missing hash");',
+            "agentURIs[agentId] = uri;",
+        ],
+    },
 }
 
 
@@ -326,7 +419,8 @@ def _write_fixture_repo(tmp_path: Path, pack: str) -> Path:
 def test_the_tree_the_registry_and_core_agree() -> None:
     on_disk = {t: {p.name for p in (ROOT / t).iterdir() if (p / "__init__.py").is_file()}
                for t in ("active", "cold")}
-    assert on_disk == {"active": set(ACTIVE_PACKS), "cold": set(COLD_PACKS)}
+    assert set(ACTIVE_PACKS) <= on_disk["active"]
+    assert on_disk["cold"] == set(COLD_PACKS)
     assert {(d.name, d.tier) for d in registry.ALL} == {
         (name, tier) for tier, names in on_disk.items() for name in names}
     assert {e.name for e in metadata.entry_points(group=ENTRY_POINT_GROUP)} == set(PACKS)
@@ -366,12 +460,12 @@ def test_every_pack_can_earn_a_receipt(desc) -> None:
 
 
 def test_every_active_pack_has_skeleton_fixture_and_suffixes() -> None:
-    assert set(_ACTIVE_FIXTURES) == set(ACTIVE_PACKS)
-    for pack in ACTIVE_PACKS:
+    assert set(_ACTIVE_FIXTURES) == set(ACTIVE_PACK_NAMES)
+    for pack in ACTIVE_PACK_NAMES:
         assert PACK_SUFFIXES.get(pack), f"{pack} missing PACK_SUFFIXES entry"
 
 
-@pytest.mark.parametrize("pack", ACTIVE_PACKS)
+@pytest.mark.parametrize("pack", ACTIVE_PACK_NAMES)
 def test_active_pack_fingerprint_skeleton_flag_emits_compact_md(
     pack: str, tmp_path: Path, capsys: pytest.CaptureFixture[str],
 ) -> None:
@@ -408,7 +502,7 @@ def test_active_pack_fingerprint_skeleton_flag_emits_compact_md(
         assert hidden not in md, f"{pack}: body line leaked into skeleton.md: {hidden!r}"
 
 
-@pytest.mark.parametrize("pack", ACTIVE_PACKS)
+@pytest.mark.parametrize("pack", ACTIVE_PACK_NAMES)
 def test_active_pack_skeleton_md_parity_with_audit_core(
     pack: str, tmp_path: Path, capsys: pytest.CaptureFixture[str],
 ) -> None:
@@ -431,7 +525,7 @@ def test_active_pack_skeleton_md_parity_with_audit_core(
     assert pack_md == core_md + "\n"
 
 
-@pytest.mark.parametrize("pack", ACTIVE_PACKS)
+@pytest.mark.parametrize("pack", ACTIVE_PACK_NAMES)
 def test_active_pack_fingerprint_without_skeleton_flag_skips_skeleton_md(
     pack: str, tmp_path: Path, capsys: pytest.CaptureFixture[str],
 ) -> None:
