@@ -58,6 +58,12 @@ def _cmd_circom_fingerprint(args: argparse.Namespace) -> None:
     circuit, pack_out = _resolve(args)
     payload = run_fingerprint(circuit)
     _write(pack_out, "fingerprint.json", payload)
+    if getattr(args, "skeleton", False):
+        from audit_packs.skeleton import emit_pack_skeleton
+
+        skel, sk_md = emit_pack_skeleton(circuit, pack_out, pack=CIRCOM_DIR)
+        print(json.dumps({**payload, "skeleton": {"path": str(sk_md), "totals": skel["totals"]}}, indent=2))
+        return
     print(json.dumps(payload, indent=2))
 
 
@@ -247,6 +253,10 @@ def register(sub: argparse._SubParsersAction) -> None:
         help="Phase 1: templates, signal interface, entry point, includes, "
              "ceremony artefacts. Writes circom/fingerprint.json")
     _add_target(p_fp)
+    p_fp.add_argument(
+        "--skeleton", action="store_true",
+        help="Also emit signature-level skeleton.md under circom/",
+    )
     p_fp.set_defaults(func=_cmd_circom_fingerprint)
 
     p_tm = sub.add_parser(

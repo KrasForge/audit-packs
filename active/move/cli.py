@@ -34,9 +34,16 @@ def _cmd_move_fingerprint(args: argparse.Namespace) -> None:
     fp = run_fingerprint(package)
 
     output_dir = args.output_dir or (package / _DEFAULT_OUTPUT_DIR)
-    out_path = (output_dir / MOVE_DIR / "fingerprint.json").resolve()
+    pack_out = (output_dir / MOVE_DIR).resolve()
+    out_path = pack_out / "fingerprint.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(fp, indent=2))
+    if getattr(args, "skeleton", False):
+        from audit_packs.skeleton import emit_pack_skeleton
+
+        skel, sk_md = emit_pack_skeleton(package, pack_out, pack=MOVE_DIR)
+        print(json.dumps({**fp, "skeleton": {"path": str(sk_md), "totals": skel["totals"]}}, indent=2))
+        return
     print(json.dumps(fp, indent=2))
 
 
@@ -432,6 +439,10 @@ def register(sub: argparse._SubParsersAction) -> None:
     p_fp.add_argument(
         "--skip-tools", action="store_true",
         help="Source-only fingerprint; do not invoke external toolchains",
+    )
+    p_fp.add_argument(
+        "--skeleton", action="store_true",
+        help="Also emit signature-level skeleton.md under move/",
     )
     p_fp.set_defaults(func=_cmd_move_fingerprint)
 
