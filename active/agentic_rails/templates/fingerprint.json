@@ -1,0 +1,12 @@
+{
+  "packId": "pack-agentic-rails-v1",
+  "protocol": "",
+  "railsDetected": [],
+  "isAgenticRails": false,
+  "fileCount": 0,
+  "contractCount": 0,
+  "contracts": [],
+  "functionCount": 0,
+  "functions": [],
+  "notes": ""
+}
