@@ -11,7 +11,7 @@ sha256 = "9f32b692fe2ebac6bf4c1e4ec13b2c6f0b9ea73545861943f988e6d8d6ec9ba5"
 
 [packs.circom]
 tier = "active"
-sha256 = "7bd81facf40f216afcc01c8217c4e8b1c260276a3951a7863bff8549b81b76d5"
+sha256 = "b88c3df3dc8b481c35420717e77092e253ed2a48f4de08193b5a54d408d9f59c"
 
 [packs.cosmwasm]
 tier = "active"

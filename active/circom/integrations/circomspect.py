@@ -62,7 +62,7 @@ def run_circomspect(
     target ships no circuit. Never raises — a missing analyzer is the ordinary
     degradation path.
     """
-    from audit_core.phases.p3_automated_triage.circomspect_analysis import (
+    from audit_packs.circom.integrations.circomspect_runner import (
         run_circomspect_analysis,
     )
 
