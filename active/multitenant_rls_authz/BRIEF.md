@@ -10,6 +10,7 @@ Multi-tenant services sharing a relational database or ORM repository layer suff
 
 1. **Missing Tenant / Owner Filters (`rls-missing-tenant-filter`)**
    - SQL statements (`SELECT`, `UPDATE`, `DELETE`), Spring `@Query` / JPQL methods, SQLAlchemy / FastAPI repositories, or TypeScript/Rust ORM queries operating on multi-tenant tables or records without filtering on `tenant_id`, `org_id`, `organization_id`, `workspace_id`, `account_id`, or `owner_id` (and without setting session RLS context `SET LOCAL app.tenant_id`).
+   - **Python precision:** a Python query is reported only if its entity has an owner column or an owner relationship, the query itself has no owner predicate (`filter_by(user=user)` and `filter(Book.user_id == user.id)` are owner predicates), and at least one path from an entrypoint has no administrator check. If the schema of the entity is not in the program, the entity counts as owned when any other entity is. `INSERT` is out of scope.
    - **Invariant:** Every read/write query against a multi-tenant entity must bind an authenticated tenant or owner predicate—or rely on enforced PostgreSQL RLS with session tenant context.
 
 2. **Insecure Direct Object Reference (`rls-idor-unchecked-object-access`)**

@@ -3,8 +3,16 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from collections import Counter
+from dataclasses import dataclass, replace
 
+from audit_packs.multitenant_rls_authz.checks._python_scope import (
+    UNRESOLVED,
+    PythonProject,
+    index_project,
+    queries_in,
+    runs_unread_query,
+)
 from audit_packs.multitenant_rls_authz.detectors import DetectorContext
 
 from audit_packs.sol_scan import (
@@ -129,6 +137,10 @@ class QuerySite:
     line: int
     label: str
     has_tenant_filter: bool
+    #: Entities read without an owner predicate, and the function that reads them.
+    #: Empty for the languages where the statement is judged on its own text.
+    entities: tuple[str, ...] = ()
+    function: str = ""
 
 
 @dataclass(frozen=True)
@@ -189,6 +201,17 @@ def _py_block(text: str, start_offset: int, indent: int) -> str:
             end_idx = offsets[j]
             break
     return text[start_offset:end_idx]
+
+
+def python_project_for(ctx: DetectorContext) -> PythonProject:
+    cached = ctx._parse_cache.get("python_project")
+    if cached is None:
+        cached = index_project(
+            [(sf.path, sf.text) for sf in ctx.sources if sf.suffix == ".py"],
+            sql=[_strip_sql_comments(sf.text) for sf in ctx.sources if sf.suffix == ".sql"],
+        )
+        ctx._parse_cache["python_project"] = cached
+    return cached
 
 
 def query_sites_for(ctx: DetectorContext) -> list[QuerySite]:
@@ -253,14 +276,29 @@ def query_sites_for(ctx: DetectorContext) -> list[QuerySite]:
                     continue
                 if is_route and not has_sql:
                     continue
+                # `^[ \t]*` cannot start on an earlier line, so this is the `def` line.
                 ln = line_of(sf.text, m.start())
-                has_filter = bool(_TENANT_PRED_RE.search(body))
+                function = python_project_for(ctx).functions.get((sf.path, ln))
+                entities: tuple[str, ...] = ()
+                if function is None:  # does not parse: the text is all there is
+                    has_filter = bool(_TENANT_PRED_RE.search(body))
+                else:
+                    queries = queries_in(function)
+                    unscoped = {q.entity for q in queries
+                                if not q.owner_bound and not q.admin_guarded}
+                    if not queries and runs_unread_query(function) \
+                            and not _TENANT_PRED_RE.search(body):
+                        unscoped = {UNRESOLVED}
+                    entities = tuple(sorted(unscoped))
+                    has_filter = not entities
                 sites.append(QuerySite(
                     site_id=f"{sf.path}:{name}",
                     file=sf.path,
                     line=ln,
                     label=f"Python repository/query `{name}`",
                     has_tenant_filter=has_filter,
+                    entities=entities,
+                    function=function.symbol if function else "",
                 ))
 
         elif sf.suffix == ".rs":
@@ -281,6 +319,11 @@ def query_sites_for(ctx: DetectorContext) -> list[QuerySite]:
                     has_tenant_filter=has_filter,
                 ))
 
+    # Two classes may each have a `find`. The rules know a site by its id alone, so
+    # a shared one would let the scoped `find` speak for the other.
+    shared = {i for i, n in Counter(s.site_id for s in sites).items() if n > 1}
+    sites = [replace(s, site_id=f"{s.site_id}:L{s.line}") if s.site_id in shared else s
+             for s in sites]
     ctx._parse_cache["query_sites"] = sites
     return sites
 
@@ -403,6 +446,12 @@ def extract_datalog_facts(ctx: DetectorContext) -> dict[str, list[list[str]]]:
     facts: dict[str, list[list[str]]] = {
         "multitenant_query": [],
         "has_tenant_filter": [],
+        "query_entity": [],
+        "query_function": [],
+        "tenant_owned_entity": [],
+        "entrypoint": [],
+        "admin_only_function": [],
+        "call_edge": [],
         "object_endpoint": [],
         "checks_object_owner_or_tenant": [],
         "multitenant_table": [],
@@ -410,10 +459,24 @@ def extract_datalog_facts(ctx: DetectorContext) -> dict[str, list[list[str]]]:
         "rls_bypass_site": [],
     }
 
+    project = python_project_for(ctx)
+    facts["entrypoint"] = [[symbol] for symbol in sorted(project.entrypoints)]
+    facts["admin_only_function"] = [[symbol] for symbol in sorted(project.admin_functions)]
+    # A call behind an administrator check gives a non-administrator no path, so
+    # only the others are edges.
+    facts["call_edge"] = [list(e) for e in sorted(
+        {(e.caller, e.callee) for e in project.edges if not e.admin_guarded})]
+
     for qs in query_sites_for(ctx):
         facts["multitenant_query"].append([qs.site_id])
         if qs.has_tenant_filter:
             facts["has_tenant_filter"].append([qs.site_id])
+        for entity in qs.entities:
+            facts["query_entity"].append([qs.site_id, entity])
+            if project.is_owned(entity) and [entity] not in facts["tenant_owned_entity"]:
+                facts["tenant_owned_entity"].append([entity])
+        if qs.function:
+            facts["query_function"].append([qs.site_id, qs.function])
 
     for ep in endpoint_sites_for(ctx):
         facts["object_endpoint"].append([ep.site_id])

@@ -47,7 +47,7 @@ sha256 = "0582570c26523ac26c192e0b7d464d16eb2d3e8b113ee41413769c0cb5b8bb87"
 
 [packs.multitenant_rls_authz]
 tier = "active"
-sha256 = "c983038ed7196b3cf2f4024903b9c6905db8a3b813328ffba2acdfda0a4fc79a"
+sha256 = "528aa8c3d8cb002b0086477bc803217e743f4347b4c749e82fef27b08a1f3bdc"
 
 [packs.rust_wasm]
 tier = "active"

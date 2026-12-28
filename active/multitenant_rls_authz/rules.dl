@@ -3,6 +3,12 @@
 // Facts extracted from SQL, Python/FastAPI, Java/Spring, TS/JS, and Rust repositories:
 //   multitenant_query(Site)
 //   has_tenant_filter(Site)
+//   query_entity(Site, Entity)        entities read without an owner predicate (Python)
+//   query_function(Site, Fn)          the function that contains the query (Python)
+//   tenant_owned_entity(Entity)       its schema has an owner column or relationship
+//   entrypoint(Fn)                    a route, or called from outside the program
+//   admin_only_function(Fn)           @admin_required, Depends(require_admin), ...
+//   call_edge(Caller, Callee)         a call that is not behind an administrator check
 //   object_endpoint(Ep)
 //   checks_object_owner_or_tenant(Ep)
 //   multitenant_table(Tbl)
@@ -10,7 +16,13 @@
 //   rls_bypass_site(Site)
 
 // Multi-tenant queries or repository methods missing tenant/owner filter predicate.
-missing_tenant_filter(Site) :- multitenant_query(Site), not has_tenant_filter(Site).
+// A site with a known function also needs an owned entity and a path that no
+// administrator check closes. Other languages are judged on the statement alone.
+non_admin_path(Fn) :- entrypoint(Fn), not admin_only_function(Fn).
+non_admin_path(Callee) :- non_admin_path(Caller), call_edge(Caller, Callee), not admin_only_function(Callee).
+has_function(Site) :- query_function(Site, Fn).
+missing_tenant_filter(Site) :- multitenant_query(Site), not has_tenant_filter(Site), not has_function(Site).
+missing_tenant_filter(Site) :- multitenant_query(Site), not has_tenant_filter(Site), query_entity(Site, Entity), tenant_owned_entity(Entity), query_function(Site, Fn), non_admin_path(Fn).
 
 // Direct object-ID HTTP/API endpoints missing owner/tenant authorization check (IDOR).
 idor_unchecked_endpoint(Ep) :- object_endpoint(Ep), not checks_object_owner_or_tenant(Ep).
