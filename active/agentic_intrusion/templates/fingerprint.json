@@ -1,0 +1,13 @@
+{
+  "packId": "pack-agentic-intrusion-v1",
+  "protocol": "",
+  "surfacesDetected": [],
+  "isAgenticAmplifierSurface": false,
+  "fileCount": 0,
+  "specSiteCount": 0,
+  "errorSiteCount": 0,
+  "jwtSiteCount": 0,
+  "tokenSiteCount": 0,
+  "ingressSiteCount": 0,
+  "notes": ""
+}

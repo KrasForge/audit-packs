@@ -1,0 +1,18 @@
+// Detects error/exception sinks flowing directly into HTTP response serializers without redaction
+.decl entrypoint(ep_id: symbol, route: symbol, auth_required: symbol)
+.decl internal_error_object(node_id: symbol, err_kind: symbol) // sql_err, deser_err, stack_trace
+.decl http_response_sink(sink_id: symbol, ep_id: symbol)
+.decl dataflow_path(src: symbol, dst: symbol)
+.decl error_redactor_on_path(src: symbol, dst: symbol)
+
+.input entrypoint, internal_error_object, http_response_sink, dataflow_path, error_redactor_on_path
+
+.decl agentic_oracle_violation(rule_id: symbol, ep_id: symbol, route: symbol, err_kind: symbol)
+.output agentic_oracle_violation
+
+agentic_oracle_violation("AGENT-AMP-002", ep_id, route, err_kind) :-
+    entrypoint(ep_id, route, _),
+    http_response_sink(sink_id, ep_id),
+    internal_error_object(err_node, err_kind),
+    dataflow_path(err_node, sink_id),
+    !error_redactor_on_path(err_node, sink_id).

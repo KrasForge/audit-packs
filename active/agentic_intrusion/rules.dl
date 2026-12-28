@@ -1,0 +1,28 @@
+// Declarative Counter-ARTEX rules (pack-agentic-intrusion-v1 / logos.datalog-check-v1).
+//
+// Facts extracted from app_service, infra_policy, and supply_chain repositories:
+//   exposed_spec_or_sourcemap(Site)
+//   auth_guarded_route(Site)
+//   error_response_sink(Site)
+//   redacts_internal_error(Site)
+//   jwt_or_oidc_verifier(Site)
+//   pinned_alg_and_keys(Site)
+//   token_or_secret_site(Site)
+//   bounded_ttl_or_circuit_breaker(Site)
+//   http_ingress_service(Site)
+//   has_404_entropy_rate_limit(Site)
+
+// AGENT-AMP-001: Production source maps, OpenAPI/Swagger, GraphQL introspection, or Actuator without auth.
+unauth_api_spec_exposure(Site) :- exposed_spec_or_sourcemap(Site), not auth_guarded_route(Site).
+
+// AGENT-AMP-002: Exception handlers leaking stack traces, SQL/ORM, or deserializer error oracles.
+unredacted_error_oracle(Site) :- error_response_sink(Site), not redacts_internal_error(Site).
+
+// AGENT-AMP-003: JWT/OAuth/OIDC verifier allowing dynamic alg, unpinned jku/x5u, or empty secret.
+unsafe_jwt_or_oidc_verifier(Site) :- jwt_or_oidc_verifier(Site), not pinned_alg_and_keys(Site).
+
+// AGENT-AMP-004: Long-lived non-expiring token, CI .env / PAT in build layer, or missing circuit breaker.
+long_lived_token_or_leaked_pat(Site) :- token_or_secret_site(Site), not bounded_ttl_or_circuit_breaker(Site).
+
+// AGENT-AMP-005: HTTP ingress/router lacking per-IP/per-token 404-baseline & entropy rate limiting.
+missing_probe_rate_limit(Site) :- http_ingress_service(Site), not has_404_entropy_rate_limit(Site).
