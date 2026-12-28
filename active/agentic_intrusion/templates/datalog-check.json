@@ -1,0 +1,8 @@
+{
+  "contract": "logos.datalog-check-v1",
+  "name": "pack-agentic-intrusion-v1",
+  "rules": "",
+  "facts": {},
+  "outputs": [],
+  "expected": {}
+}

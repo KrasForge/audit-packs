@@ -114,6 +114,9 @@ multitenant_rls_authz = _pack("multitenant_rls_authz", "active", _PYTEST)
 k8s_cilium_zero_trust = _pack("k8s_cilium_zero_trust", "active", _PYTEST)
 supply_chain_hooks = _pack("supply_chain_hooks", "active", _CARGO_WHEN, _PYTEST)
 
+# Counter-ARTEX agentic feedback-amplifier security pack (BASANOS-HARD-04)
+agentic_intrusion = _pack("agentic_intrusion", "active", _PYTEST)
+
 ink = _pack("ink", "cold", *_RUST)
 sway = _pack("sway", "cold", PocRunner(
     kind="dynamic", argv=("forc", "test", "{test}"),
@@ -133,6 +136,6 @@ ALL: tuple[PackDescriptor, ...] = (
     solana, cairo, move, circom, cosmwasm, soroban, stylus, rust_wasm,
     interop, eip7702_hooks, agentic_rails,
     memory_concurrency, mcp_agentic_rails, multitenant_rls_authz,
-    k8s_cilium_zero_trust, supply_chain_hooks,
+    k8s_cilium_zero_trust, supply_chain_hooks, agentic_intrusion,
     ton, sway, ink, cardano,
 )

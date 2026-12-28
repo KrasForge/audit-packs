@@ -521,6 +521,31 @@ pub fn rerun_if_changed(path: &str) -> usize {
             "let total = prefix.len() + path.len();",
         ],
     },
+    "agentic_intrusion": {
+        "cmd": "agentic-intrusion-fingerprint",
+        "rel_path": "src/gateway.rs",
+        "noise_rel": "target/gateway.rs",
+        "source": '''pub struct RateGuard {
+    pub max_404_burst: u32,
+}
+
+impl RateGuard {
+    pub fn allow_probe(&self, misses: u32) -> bool {
+        let within_cap = misses < self.max_404_burst;
+        let non_zero = self.max_404_burst > 0;
+        within_cap && non_zero
+    }
+}
+''',
+        "must_keep": [
+            "pub struct RateGuard {",
+            "pub fn allow_probe(&self, misses: u32) -> bool { /* 3 lines */ }",
+        ],
+        "must_elide": [
+            "let within_cap = misses < self.max_404_burst;",
+            "within_cap && non_zero",
+        ],
+    },
 }
 
 

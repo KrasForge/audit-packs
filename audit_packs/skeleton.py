@@ -112,6 +112,7 @@ PACK_SUFFIXES: dict[str, tuple[str, ...]] = {
     "multitenant_rls_authz": (".rs",),
     "k8s_cilium_zero_trust": (".rs",),
     "supply_chain_hooks": (".rs",),
+    "agentic_intrusion": (".rs",),
     "ton": (".fc", ".func", ".tact"),
     "sway": (".sw",),
     "ink": (".rs",),
